@@ -1,0 +1,1581 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frutiger Aero</title>
+<meta name="description" content="Qué fue el Frutiger Aero: la estética de cristal, agua y cielo azul que dominó las pantallas entre 2004 y 2013.">
+<meta name="theme-color" content="#1d86de">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;600;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('fa-calm')==='1')document.documentElement.classList.add('calm')}catch(e){}</script>
+<style>
+:root{
+  --sky:#2E9BE8;--deep:#0A4A8C;--aqua:#5FE0E8;--grass:#6CC72A;--leaf:#2F8A1A;
+  --ink:#0E2F4F;--ink-soft:#35577A;--cloud:#F4FBFF;
+  --font:"Segoe UI","Mukta","Frutiger","Myriad Pro",system-ui,sans-serif;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-io:cubic-bezier(0.645,0.045,0.355,1);
+  --gutter:clamp(16px,4vw,48px);
+  --taskbar:56px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#0c5fb0}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{
+  margin:0;font-family:var(--font);font-size:clamp(16px,.6vw + 12.5px,19px);line-height:1.6;color:var(--ink);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:var(--taskbar);background:transparent;
+}
+img,svg{display:block}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
+p{margin:0 0 1em;text-wrap:pretty}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #7ff0ff;outline-offset:3px;border-radius:6px}
+::selection{background:#7fdcff;color:#06294a}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(1200px,100% - var(--gutter)*2);margin-inline:auto}
+
+/* glossy aqua scrollbar, straight out of 2008 */
+::-webkit-scrollbar{width:16px;height:16px}
+::-webkit-scrollbar-track{background:linear-gradient(90deg,#d9ecf8,#f4fbff 50%,#d9ecf8);box-shadow:inset 1px 0 0 #b7d3e8}
+::-webkit-scrollbar-thumb{border-radius:10px;border:3px solid transparent;background-clip:padding-box;
+  background-image:linear-gradient(90deg,#3fa6f0,#9fe0ff 30%,#2a8ee0 55%,#1b6fc0);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+::-webkit-scrollbar-thumb:hover{background-image:linear-gradient(90deg,#5fc0ff,#c5efff 30%,#3aa2f0 55%,#2380d6)}
+
+/* calm mode = every ambient loop paused (toggle lives in the tray) */
+.calm *,.calm *::before,.calm *::after{animation-play-state:paused!important}
+.calm .bubbles,.calm .trail{display:none}
+
+/* ===================================================================
+   GLOSS KIT
+=================================================================== */
+.gloss-btn{
+  --c1:#9BEA5A;--c2:#3FA21C;--edge:#2C7E12;--glow:rgba(139,224,74,.45);
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:44px;
+  padding:.62em 1.6em .68em;border-radius:999px;border:1px solid var(--edge);
+  font-weight:700;font-size:1rem;color:#fff;text-decoration:none;cursor:pointer;
+  background:linear-gradient(180deg,var(--c1),var(--c2));
+  text-shadow:0 1px 1px rgba(0,50,0,.5);
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 -6px 12px rgba(255,255,255,.18) inset,0 10px 22px -8px rgba(20,80,10,.7);
+  overflow:hidden;isolation:isolate;
+  transition:transform 150ms var(--ease-out),box-shadow 200ms ease;
+}
+.gloss-btn::before{content:"";position:absolute;inset:1px 7px 50% 7px;border-radius:999px 999px 45% 45%;z-index:-1;
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.18))}
+.gloss-btn::after{content:"";position:absolute;top:-10%;bottom:-10%;left:-70%;width:45%;z-index:-1;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);
+  animation:btnSweep 4.5s var(--ease-io) infinite}
+@keyframes btnSweep{0%,70%{left:-70%}100%{left:140%}}
+@media (hover:hover) and (pointer:fine){
+  .gloss-btn:hover{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 -6px 12px rgba(255,255,255,.2) inset,0 12px 26px -8px rgba(20,80,10,.75),0 0 0 4px var(--glow),0 0 24px var(--glow)}
+}
+.gloss-btn:active{transform:scale(.97)}
+.gloss-btn--blue{--c1:#8FDCFF;--c2:#1F7FD6;--edge:#145CA4;--glow:rgba(95,200,255,.45);text-shadow:0 1px 1px rgba(0,40,90,.5);
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10px 22px -8px rgba(10,60,130,.7)}
+.gloss-btn--silver{--c1:#ffffff;--c2:#cfe2f1;--edge:#8fb0cb;--glow:rgba(150,200,240,.45);color:var(--ink);text-shadow:0 1px 0 #fff;
+  box-shadow:0 1px 0 #fff inset,0 8px 18px -8px rgba(10,60,130,.5)}
+
+/* little glossy icon orb used across taskbar, start menu, tiles */
+.ico{--a:#7fd3ff;--b:#1767c4;position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 50% 110%,rgba(255,255,255,.55),transparent 55%),linear-gradient(180deg,var(--a),var(--b));
+  box-shadow:0 0 0 1px rgba(0,30,70,.45),0 3px 6px -2px rgba(0,30,70,.6)}
+.ico::before{content:"";position:absolute;left:14%;right:14%;top:5%;height:46%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.08))}
+.ico svg{position:relative;width:56%;height:56%}
+.ico.green{--a:#b6f07a;--b:#2f8a1a}.ico.orange{--a:#ffd27a;--b:#e0620a}.ico.pink{--a:#ffb3cf;--b:#c8245e}
+.ico.teal{--a:#9ff6f0;--b:#0f8f9e}.ico.navy{--a:#7aa8ff;--b:#13307a}.ico.violet{--a:#d3b5ff;--b:#5a2ea8}
+
+/* ===================================================================
+   AERO WINDOW
+=================================================================== */
+.aero-win{
+  position:relative;border-radius:12px;padding:0 7px 7px;
+  background:
+    linear-gradient(112deg,transparent 18%,rgba(255,255,255,.38) 19.5%,transparent 23%,transparent 52%,rgba(255,255,255,.28) 53.5%,rgba(255,255,255,.1) 56%,transparent 58%,transparent 80%,rgba(255,255,255,.25) 81%,transparent 84%),
+    linear-gradient(180deg,rgba(185,225,255,.82),rgba(120,180,235,.74));
+  border:1px solid rgba(0,28,66,.6);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 30px 60px -18px rgba(0,25,70,.65),0 0 0 1px rgba(255,255,255,.12);
+  transform-origin:50% 60%;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .aero-win{background:
+    linear-gradient(112deg,transparent 18%,rgba(255,255,255,.38) 19.5%,transparent 23%,transparent 52%,rgba(255,255,255,.28) 53.5%,rgba(255,255,255,.1) 56%,transparent 58%,transparent 80%,rgba(255,255,255,.25) 81%,transparent 84%),
+    linear-gradient(180deg,rgba(185,225,255,.5),rgba(120,180,235,.42));
+    -webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5)}
+}
+.win-bar{display:flex;align-items:center;gap:10px;min-height:38px;padding:4px 0 4px 6px;
+  font-size:.92rem;font-weight:400;color:#06223f;text-shadow:0 0 8px #fff,0 0 3px #fff,0 0 1px #fff}
+.win-bar .ico{width:22px;height:22px}
+.win-bar .title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.caps{display:flex;align-self:flex-start;margin-top:-1px;border-radius:0 0 6px 6px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(0,25,60,.6),0 1px 0 rgba(255,255,255,.5)}
+.caps i{display:grid;place-items:center;width:28px;height:20px;
+  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(205,230,250,.55) 45%,rgba(150,195,235,.55) 50%,rgba(200,230,255,.7));
+  box-shadow:inset -1px 0 0 rgba(0,25,60,.35);transition:box-shadow 150ms ease,background-color 150ms ease}
+.caps i:last-child{width:46px;box-shadow:none;background:linear-gradient(180deg,#f7b2a3,#e2533a 45%,#c3321a 50%,#e88063)}
+.caps svg{width:10px;height:10px}
+@media (hover:hover){.aero-win:hover .caps i:last-child{box-shadow:0 0 14px 2px rgba(255,90,40,.7) inset}}
+.win-body{position:relative;background:rgba(255,255,255,.95);border:1px solid rgba(0,35,80,.45);border-radius:4px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.6)}
+.win-status{display:flex;justify-content:space-between;gap:12px;padding:5px 12px;font-size:.78rem;color:var(--ink-soft);
+  background:linear-gradient(180deg,#f3f9fe,#dcebf7);border-top:1px solid #c3d8ea;border-radius:0 0 3px 3px}
+
+/* ===================================================================
+   BOOT
+=================================================================== */
+#boot{display:none}
+.js #boot{display:grid;position:fixed;inset:0;z-index:200;place-items:center;cursor:pointer;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 45%,#0e4f8f 0%,#06264d 45%,#020c1c 100%)}
+.boot-aurora{position:absolute;inset:0;opacity:.7}
+.boot-aurora path{animation:ribbon 6s ease-in-out infinite alternate}
+.boot-aurora path:nth-child(2){animation-duration:8s;animation-delay:-2s}
+.boot-center{position:relative;display:grid;justify-items:center;gap:22px;text-align:center;color:#e6f6ff}
+.boot-orb{position:relative;width:118px;height:118px;border-radius:50%;
+  background:radial-gradient(circle at 50% 115%,#c6f59a 0 34%,transparent 35%),radial-gradient(circle at 50% 30%,#d6f4ff,#2E9BE8 55%,#0a4a8c);
+  box-shadow:0 0 0 1px rgba(255,255,255,.4),0 0 40px 6px rgba(95,224,232,.55),0 0 120px 30px rgba(46,155,232,.35);
+  animation:bootPulse 1.6s ease-in-out infinite}
+.boot-orb::after{content:"";position:absolute;left:16%;right:16%;top:5%;height:44%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.05))}
+.boot-orb::before{content:"";position:absolute;inset:-26px;border-radius:50%;border:2px solid rgba(127,240,255,.5);animation:ring 1.6s var(--ease-out) infinite}
+@keyframes bootPulse{50%{box-shadow:0 0 0 1px rgba(255,255,255,.4),0 0 60px 12px rgba(95,224,232,.75),0 0 160px 40px rgba(46,155,232,.45)}}
+@keyframes ring{from{transform:scale(.8);opacity:1}to{transform:scale(1.5);opacity:0}}
+.boot-name{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:300;letter-spacing:.02em;text-shadow:0 0 18px rgba(127,240,255,.7)}
+.boot-bar{position:relative;width:180px;height:16px;border-radius:4px;overflow:hidden;
+  background:linear-gradient(180deg,#0c2440,#1a3a5e);box-shadow:inset 0 1px 3px rgba(0,0,0,.6),0 0 0 1px rgba(160,220,255,.35)}
+.boot-bar i{position:absolute;top:2px;bottom:2px;width:12px;border-radius:2px;left:-40px;
+  background:linear-gradient(180deg,#d6ffb0,#5dd12a 50%,#2f9a12 52%,#7fe04a);box-shadow:0 0 8px #7fe04a;animation:marquee 1.5s linear infinite}
+.boot-bar i:nth-child(2){animation-delay:.12s}.boot-bar i:nth-child(3){animation-delay:.24s}
+@keyframes marquee{to{left:200px}}
+.boot-hint{font-size:.85rem;opacity:.65}
+
+/* ===================================================================
+   FIXED DESKTOP WALLPAPER (behind every window)
+=================================================================== */
+.wallpaper{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.wp-layer{position:absolute;inset:0;opacity:0;transition:opacity 1200ms ease}
+.wp-layer.on{opacity:1}
+.wp-sky{background:radial-gradient(ellipse at 80% -10%,#fffbe0 0,rgba(255,255,255,0) 40%),linear-gradient(180deg,#0f6fd0,#3aa6ef 45%,#a9e2ff 80%,#e6f8ff)}
+.wp-teal{background:radial-gradient(ellipse at 20% 0%,rgba(200,255,240,.7),transparent 45%),linear-gradient(180deg,#05767f,#1bb3b8 45%,#8be8c9 85%,#d9ffe9)}
+.wp-blue{background:radial-gradient(ellipse at 50% 120%,rgba(160,240,255,.6),transparent 50%),linear-gradient(180deg,#0a3f8f,#1d74d1 50%,#6cc3ff)}
+.wp-aurora{background:radial-gradient(ellipse at 30% 110%,#1a8f6a 0,transparent 45%),radial-gradient(ellipse at 80% -10%,#0f5fb0 0,transparent 50%),linear-gradient(180deg,#020f26,#062a55 55%,#0a3f6e)}
+.wp-dawn{background:radial-gradient(ellipse at 50% 110%,#d8ffb0 0,transparent 45%),linear-gradient(180deg,#2b8fe6,#7fcfff 55%,#e9fbff)}
+.wp-swoosh{position:absolute;left:-10%;width:120%;top:8%;height:90%;opacity:.85}
+.wp-swoosh path{animation:ribbon 14s ease-in-out infinite alternate;transform-origin:center}
+.wp-swoosh path:nth-child(2n){animation-duration:19s;animation-delay:-5s}
+.wp-swoosh path:nth-child(3n){animation-duration:23s;animation-delay:-9s}
+@keyframes ribbon{to{transform:translateY(-28px) scaleY(1.12)}}
+.bokeh{position:absolute;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.55) 0,rgba(255,255,255,.18) 45%,rgba(255,255,255,0) 70%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);animation:bokeh var(--t,22s) ease-in-out var(--d,0s) infinite alternate}
+@keyframes bokeh{to{transform:translate(var(--x,40px),var(--y,-60px)) scale(1.15);opacity:.4}}
+.sparkle{position:absolute;width:var(--s,18px);height:var(--s,18px);animation:twinkle var(--t,3s) ease-in-out var(--d,0s) infinite}
+@keyframes twinkle{0%,100%{transform:scale(.2) rotate(0);opacity:0}50%{transform:scale(1) rotate(45deg);opacity:1}}
+
+/* ===================================================================
+   HERO — a living wallpaper with gadgets
+=================================================================== */
+.hero{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;display:grid;align-items:center;
+  padding:40px var(--gutter) calc(var(--taskbar) + 16vh);
+  background:linear-gradient(180deg,#0a62c4 0%,#2a96e6 34%,#8dd5ff 68%,#e0f6ff 100%);--mx:0;--my:0}
+.hero-inner{width:min(1200px,100%);margin-inline:auto;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.sun{position:absolute;top:-24vmax;right:-14vmax;width:62vmax;height:62vmax;z-index:-4;border-radius:50%;
+  background:radial-gradient(circle,#fffff4 0 6%,rgba(255,250,210,.8) 12%,rgba(255,255,255,.2) 30%,transparent 55%)}
+.sun::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.24) 0deg 4deg,transparent 4deg 14deg);
+  -webkit-mask:radial-gradient(circle,#000 0 10%,transparent 52%);mask:radial-gradient(circle,#000 0 10%,transparent 52%);
+  animation:spin 80s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flares{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.flare{position:absolute;border-radius:50%;mix-blend-mode:screen;translate:calc(var(--mx)*var(--k,20px)) calc(var(--my)*var(--k,20px))}
+.flare.f1{width:90px;height:90px;right:24%;top:20%;--k:-30px;background:radial-gradient(circle,rgba(160,255,200,.35),transparent 70%)}
+.flare.f2{width:40px;height:40px;right:34%;top:34%;--k:-50px;background:radial-gradient(circle,rgba(255,220,150,.5),transparent 70%)}
+.flare.f3{width:150px;height:150px;right:46%;top:46%;--k:-70px;background:radial-gradient(circle,transparent 50%,rgba(120,220,255,.22) 62%,transparent 72%)}
+.flare.f4{width:22px;height:22px;right:54%;top:58%;--k:-90px;background:radial-gradient(circle,rgba(255,255,255,.7),transparent 70%)}
+
+.clouds{position:absolute;inset:0;z-index:-3;pointer-events:none}
+.cloud-layer{position:absolute;left:0;width:200%;display:flex;animation:drift linear infinite}
+.cloud-layer svg{width:50%;height:auto;flex:none}
+.cloud-layer.l1{top:12%;opacity:.55;animation-duration:170s;translate:calc(var(--mx)*-10px) calc(var(--my)*-6px)}
+.cloud-layer.l2{top:28%;opacity:.8;animation-duration:110s;translate:calc(var(--mx)*-22px) calc(var(--my)*-10px)}
+.cloud-layer.l3{top:44%;opacity:.95;animation-duration:75s;translate:calc(var(--mx)*-38px) calc(var(--my)*-14px)}
+@keyframes drift{to{transform:translateX(-50%)}}
+
+.swooshes{position:absolute;inset:0;z-index:-2;pointer-events:none;width:100%;height:100%}
+.swooshes .sw{animation:ribbon 10s ease-in-out infinite alternate}
+.swooshes .sw:nth-child(2){animation-duration:13s;animation-delay:-3s}
+.swooshes .sw:nth-child(3){animation-duration:16s;animation-delay:-6s}
+
+.hills{position:absolute;left:-5%;right:-5%;bottom:0;z-index:-1;pointer-events:none}
+.hills svg{width:100%;height:auto}
+.hill-back{translate:calc(var(--mx)*-8px) 0}
+.hill-front{position:absolute;inset:auto 0 0 0;translate:calc(var(--mx)*-16px) 0}
+.grass-fg{position:absolute;inset:auto 0 0 0;translate:calc(var(--mx)*-26px) 0}
+.blade{transform-box:fill-box;transform-origin:50% 100%;animation:sway var(--t,3.2s) ease-in-out var(--d,0s) infinite alternate}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+
+.butterfly{position:absolute;z-index:2;width:46px;pointer-events:none;left:0;top:0;offset-rotate:0deg}
+.butterfly .wl,.butterfly .wr{transform-box:fill-box;animation:flap .22s ease-in-out infinite alternate}
+.butterfly .wl{transform-origin:100% 50%}.butterfly .wr{transform-origin:0% 50%}
+@keyframes flap{to{transform:scaleX(.25)}}
+
+/* bubbles */
+.bubbles{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.bubble{position:absolute;bottom:-120px;border-radius:50%;cursor:pointer;pointer-events:auto;
+  background:
+    radial-gradient(circle at 32% 26%,rgba(255,255,255,.95) 0 7%,rgba(255,255,255,.35) 14%,transparent 30%),
+    radial-gradient(circle at 70% 78%,rgba(255,255,255,.55) 0 4%,transparent 18%),
+    radial-gradient(circle at 50% 50%,rgba(170,235,255,.06) 55%,rgba(120,220,255,.35) 66%,rgba(255,200,255,.35) 70%,rgba(255,255,255,.85) 72%,rgba(140,210,255,.25) 74%,transparent 75%);
+  animation:rise var(--dur,14s) linear var(--delay,0s) forwards;will-change:transform}
+.bubble-inner{width:100%;height:100%;border-radius:50%;animation:wobble var(--wob,3s) ease-in-out infinite alternate}
+@keyframes rise{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--sway,30px),calc(-100svh - 240px),0)}}
+@keyframes wobble{from{transform:scale(1,1)}to{transform:scale(1.06,.95)}}
+.bubble.popped{animation:none;pointer-events:none}
+.bubble.popped .bubble-inner{animation:pop 180ms var(--ease-out) forwards}
+@keyframes pop{to{transform:scale(1.5);opacity:0}}
+.droplet{position:absolute;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:3;
+  background:radial-gradient(circle at 35% 30%,#fff 0 25%,rgba(160,230,255,.9) 60%);animation:splash 560ms var(--ease-out) forwards}
+@keyframes splash{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+
+/* hero window */
+.hero-window{position:relative;z-index:2;width:min(760px,100%);translate:calc(var(--mx)*6px) calc(var(--my)*4px)}
+.hero-window .win-body{padding:clamp(26px,4.5vw,52px) clamp(22px,4.5vw,56px) clamp(30px,4vw,44px);
+  background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(236,248,255,.96))}
+.dew{position:absolute;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;pointer-events:none;z-index:3;
+  background:radial-gradient(circle at 35% 30%,#fff 0 18%,rgba(255,255,255,.2) 40%,rgba(80,170,230,.35) 75%,rgba(255,255,255,.7) 90%);
+  box-shadow:0 2px 3px rgba(0,40,90,.35)}
+.aero-title{font-size:clamp(3.5rem,13vw,8.4rem);line-height:.92;letter-spacing:-.04em;font-weight:800;margin:0 0 .5em;
+  font-family:"Mukta",var(--font);perspective:600px;
+  -webkit-box-reflect:below -.16em linear-gradient(transparent 62%,rgba(255,255,255,.32))}
+.aero-title .row{display:block;white-space:nowrap}
+.aero-title .ch{display:inline-block;padding-bottom:.04em;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(180deg,#6dcbff 0%,#1d86de 47%,#0a57a8 50%,#2a9cf0 78%,#95e3ff 100%);
+  filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 8px 10px rgba(10,74,140,.25))}
+.aero-title .t2 .ch{background-image:linear-gradient(180deg,#c3f68a 0%,#5dbb24 47%,#2a7f15 50%,#59c128 78%,#cdf7a2 100%);
+  filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 8px 10px rgba(30,100,10,.25))}
+.hero-lede{font-size:clamp(1.1rem,1.4vw + .6rem,1.42rem);line-height:1.45;max-width:34ch;margin-bottom:1.4em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero-hint{font-size:.92rem;color:var(--ink-soft)}
+.sticker{position:absolute;right:-26px;top:-34px;z-index:4;width:124px;height:124px;display:grid;place-items:center;text-align:center;
+  font-weight:800;font-size:.95rem;line-height:1.05;color:#fff;text-shadow:0 1px 2px rgba(120,30,0,.6);transform:rotate(12deg)}
+.sticker svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 24s linear infinite;filter:drop-shadow(0 6px 8px rgba(120,40,0,.35))}
+.sticker span{position:relative}
+
+/* gadgets */
+.gadgets{display:grid;gap:18px;width:200px;z-index:2}
+.gadget{position:relative;border-radius:14px;padding:14px;color:#fff;text-shadow:0 1px 3px rgba(0,25,60,.8);
+  background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 50%,rgba(0,40,90,.12)),rgba(10,70,140,.38);
+  border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 12px 24px -10px rgba(0,30,80,.55)}
+@supports (backdrop-filter:blur(1px)){.gadget{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}}
+.g-clock svg{width:100%;height:auto}
+.g-weather{display:flex;align-items:center;gap:10px}
+.g-weather svg{width:64px;height:64px;flex:none}
+.g-weather b{display:block;font-size:2rem;font-weight:300;line-height:1}
+.g-weather span{font-size:.85rem}
+.g-pops{text-align:center;font-size:.85rem}
+.g-pops b{display:block;font-size:2.3rem;font-weight:300;line-height:1.1;font-variant-numeric:tabular-nums}
+.sun-rays{transform-origin:32px 26px;animation:spin 14s linear infinite}
+.cloud-bob{animation:bob 4s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-3px)}}
+
+/* cursor trail */
+.trail{position:fixed;inset:0;pointer-events:none;z-index:150}
+.trail i{position:absolute;left:0;top:0;width:var(--s,10px);height:var(--s,10px);border-radius:50%;opacity:0;
+  background:radial-gradient(circle at 32% 28%,#fff 0 18%,rgba(255,255,255,.25) 35%,transparent 45%),radial-gradient(circle,transparent 55%,rgba(120,220,255,.7) 68%,rgba(255,255,255,.9) 72%,transparent 75%)}
+.trail i.go{animation:trail 900ms var(--ease-out) forwards}
+@keyframes trail{0%{opacity:.95;transform:translate(var(--x),var(--y)) scale(.4)}100%{opacity:0;transform:translate(calc(var(--x) + var(--dx)),calc(var(--y) - 50px)) scale(1)}}
+
+/* ===================================================================
+   DESKTOP SECTIONS
+=================================================================== */
+.desk{position:relative;padding:clamp(70px,10vw,130px) 0}
+.h2{font-family:"Mukta",var(--font);font-size:clamp(2.2rem,4.6vw + .3rem,3.9rem);font-weight:300;letter-spacing:-.025em;line-height:1.05;margin-bottom:.4em;color:#0b3a6b}
+.h2 b{font-weight:800}
+.lead{font-size:clamp(1.08rem,.6vw + .9rem,1.28rem);line-height:1.55;color:var(--ink-soft);max-width:60ch}
+.on-dark{color:#fff}
+
+/* --- Properties window (Qué era) --- */
+.props-grid{display:grid;grid-template-columns:minmax(200px,340px) 1fr;gap:clamp(24px,4vw,56px);padding:clamp(22px,4vw,44px);align-items:start}
+.big-orb-wrap{position:relative;aspect-ratio:1;width:100%;--rx:0;--ry:0;margin-top:10px}
+.big-orb{position:absolute;inset:6%;border-radius:50%;overflow:hidden;
+  background:linear-gradient(180deg,#1a84de 0%,#6cc8ff 52%,#dff6ff 60%);
+  box-shadow:0 40px 60px -30px rgba(10,74,140,.55),0 0 0 1px rgba(10,74,140,.25),inset 0 -30px 60px rgba(0,50,110,.35);
+  transform:rotateX(calc(var(--ry)*8deg)) rotateY(calc(var(--rx)*-8deg));transition:transform 400ms var(--ease-out);
+  animation:orbBob 7s ease-in-out infinite}
+@keyframes orbBob{50%{translate:0 -12px}}
+.big-orb .orb-hill{position:absolute;left:-20%;right:-20%;bottom:-38%;height:72%;border-radius:50%;background:radial-gradient(ellipse at 50% 12%,#c3f58e 0 8%,#7fd63a 30%,#3c9a1e 70%,#256e12)}
+.big-orb .orb-hill.back{bottom:-30%;left:20%;right:-50%;filter:brightness(.82)}
+.big-orb .orb-cloud{position:absolute;width:42%;height:14%;top:28%;left:10%;border-radius:999px;background:#fff;opacity:.95;
+  box-shadow:36px -12px 0 4px #fff,74px 4px 0 -2px #fff;animation:orbCloud 12s ease-in-out infinite alternate}
+@keyframes orbCloud{to{transform:translateX(34%)}}
+.big-orb .orb-shine{position:absolute;left:14%;right:14%;top:3%;height:44%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.04));
+  translate:calc(var(--rx)*12px) calc(var(--ry)*8px);transition:translate 400ms var(--ease-out)}
+.big-orb .orb-rim{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6),inset 0 18px 40px -10px rgba(255,255,255,.6)}
+.big-orb-wrap .shadow{position:absolute;left:18%;right:18%;bottom:0;height:7%;border-radius:50%;background:radial-gradient(ellipse,rgba(10,74,140,.35),transparent 70%);animation:shadowBob 7s ease-in-out infinite}
+@keyframes shadowBob{50%{transform:scale(.86);opacity:.7}}
+.orbit-bubble{position:absolute;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#fff 0 10%,rgba(255,255,255,.25) 22%,transparent 34%),radial-gradient(circle,rgba(160,230,255,.1) 58%,rgba(46,155,232,.45) 70%,rgba(255,255,255,.85) 73%,transparent 75%);
+  animation:orbit 9s ease-in-out infinite}
+.orbit-bubble.b1{width:58px;height:58px;top:0;left:-4%}
+.orbit-bubble.b2{width:32px;height:32px;top:70%;right:-4%;animation-delay:-3s;animation-duration:11s}
+.orbit-bubble.b3{width:20px;height:20px;top:18%;right:4%;animation-delay:-6s}
+@keyframes orbit{50%{transform:translate(10px,-18px)}}
+
+/* classic dialog tabs */
+.tabs{display:flex;gap:2px;padding-left:4px;margin-top:1.4em;border-bottom:1px solid #8eb3d1;flex-wrap:wrap}
+.tab{appearance:none;cursor:pointer;min-height:36px;padding:6px 16px;border:1px solid #8eb3d1;border-bottom:0;border-radius:5px 5px 0 0;margin-bottom:-1px;
+  font-size:.92rem;background:linear-gradient(180deg,#fbfdff,#dbe9f6);color:var(--ink-soft);transition:background-color 150ms ease}
+@media (hover:hover){.tab:hover{background:linear-gradient(180deg,#fff,#c8e6fb)}}
+.tab[aria-selected="true"]{background:#fff;color:var(--ink);font-weight:600;padding-top:8px;margin-top:-3px;border-color:#6f9cc4}
+.tabpanel{padding:20px 4px 4px;min-height:15em}
+.tabpanel[hidden]{display:none}
+.etym{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin:0 0 1.2em}
+.etym-part{flex:1 1 200px;border-radius:10px;padding:14px 16px;background:linear-gradient(180deg,#fff,#eaf5fd);border:1px solid #bcd6ea;box-shadow:inset 0 1px 0 #fff}
+.etym-part strong{display:block;font-size:1.5rem;line-height:1.1;margin-bottom:4px}
+.etym-part p{font-size:.95rem;margin:0;color:var(--ink-soft);line-height:1.5}
+.etym-part.frutiger strong{font-weight:400}
+.etym-part.aero strong{color:transparent;background:linear-gradient(180deg,#7fd3ff,#1f7fd6 50%,#0b5cad 52%,#4fb4f5);-webkit-background-clip:text;background-clip:text;font-weight:800}
+.etym-plus{align-self:center;font-size:2rem;font-weight:300;color:var(--sky)}
+.note{font-size:.95rem;color:var(--ink-soft);border-left:3px solid var(--aqua);padding-left:14px}
+.details{width:100%;border-collapse:collapse;font-size:.95rem}
+.details th{text-align:left;font-weight:400;color:var(--ink-soft);padding:7px 16px 7px 0;width:40%;vertical-align:top;white-space:nowrap}
+.details td{padding:7px 0;color:var(--ink)}
+.details tr+tr th,.details tr+tr td{border-top:1px solid #e3eef7}
+.swatches{display:inline-flex;gap:6px;vertical-align:middle;margin-right:8px}
+.swatches i{width:16px;height:16px;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.15),inset 0 6px 6px -4px rgba(255,255,255,.8)}
+.dlg-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.dlg-btn{appearance:none;cursor:pointer;min-width:96px;min-height:40px;padding:6px 18px;border-radius:4px;border:1px solid #707070;
+  background:linear-gradient(180deg,#f2f2f2,#ebebeb 45%,#dddddd 50%,#cfcfcf);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8);
+  font-size:.92rem;color:#111;text-decoration:none;display:inline-grid;place-items:center;transition:background-color 150ms ease,box-shadow 150ms ease}
+.dlg-btn.default{border-color:#3c7fb1;box-shadow:inset 0 0 0 1px #48d8fb,inset 0 0 6px rgba(72,216,251,.6);animation:defPulse 1.6s ease-in-out infinite alternate}
+@keyframes defPulse{to{box-shadow:inset 0 0 0 1px #9eeaff,inset 0 0 10px rgba(72,216,251,.95)}}
+@media (hover:hover){.dlg-btn:hover{background:linear-gradient(180deg,#eaf6fd,#d9f0fc 45%,#bee6fd 50%,#a7d9f5);border-color:#3c7fb1}}
+
+/* --- Gallery window (Ingredientes) --- */
+.explorer-bar{display:flex;align-items:center;gap:10px;padding:8px 10px;background:linear-gradient(180deg,#f4faff,#dbeaf6);border-bottom:1px solid #b7cfe3}
+.nav-orb{appearance:none;cursor:pointer;width:36px;height:36px;border-radius:50%;flex:none;border:1px solid #1a4f86;display:grid;place-items:center;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 50% 120%,rgba(160,240,255,.9),transparent 60%),linear-gradient(180deg,#5fb2f2,#1a5fb0);
+  box-shadow:0 2px 4px rgba(0,30,70,.4);transition:box-shadow 150ms ease,transform 150ms var(--ease-out)}
+.nav-orb::before{content:"";position:absolute;left:12%;right:12%;top:4%;height:46%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.1))}
+.nav-orb svg{position:relative;width:16px;height:16px}
+@media (hover:hover){.nav-orb:hover{box-shadow:0 0 12px 2px rgba(95,200,255,.85)}}
+.nav-orb:active{transform:scale(.94)}
+.address{flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:3px;border:1px solid #8eaec9;
+  background:linear-gradient(180deg,#fff,#f4f9fd);font-size:.88rem;color:var(--ink-soft);white-space:nowrap;overflow:hidden}
+.address b{color:var(--ink);font-weight:600}
+.address .sep{opacity:.6}
+.cmd-bar{display:flex;gap:4px;flex-wrap:wrap;padding:4px 8px;background:linear-gradient(180deg,#f9fcff,#e6f0f9);border-bottom:1px solid #c6d9ea}
+.cmd{appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border:1px solid transparent;border-radius:3px;background:none;font-size:.9rem;color:var(--ink);
+  transition:background-color 150ms ease,border-color 150ms ease}
+@media (hover:hover){.cmd:hover{border-color:#7da2ce;background:linear-gradient(180deg,#fafdff,#e4f0fb 50%,#d4e8f9 51%,#e1effb)}}
+.cmd[aria-pressed="true"]{border-color:#5d8fc5;background:linear-gradient(180deg,#e3f1fc,#c6e2f8 50%,#b2d7f4 51%,#cde6fa)}
+.cmd svg{width:16px;height:16px}
+
+.gallery-stage{position:relative;padding:28px clamp(14px,3vw,36px) 30px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 0%,#1d6fbf 0,transparent 60%),linear-gradient(180deg,#0b2c57,#05162f 70%,#0a2546)}
+.gallery-stage::after{content:"";position:absolute;left:0;right:0;top:58%;height:1px;background:linear-gradient(90deg,transparent,rgba(160,220,255,.5),transparent)}
+.orb-tabs{position:relative;z-index:1;display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(14px,2.6vw,34px);margin:0;padding:0 0 10px;list-style:none}
+.orb-tab{appearance:none;border:0;background:none;padding:0;cursor:pointer;color:#cfe9ff;display:flex;flex-direction:column;align-items:center;gap:12px;width:clamp(78px,11vw,112px)}
+.orb-tab .lbl{font-weight:600;font-size:.88rem;line-height:1.2;text-align:center;transition:color 150ms ease}
+.orb-tab[aria-selected="true"] .lbl{color:#fff;text-shadow:0 0 10px rgba(127,240,255,.9)}
+.orb-tab .orb{-webkit-box-reflect:below 6px linear-gradient(transparent 55%,rgba(255,255,255,.22))}
+.orb{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(255,255,255,.25),0 14px 24px -12px rgba(0,0,0,.7),inset 0 -10px 18px rgba(0,30,70,.3);
+  transition:transform 260ms var(--ease-out),box-shadow 200ms ease}
+.orb::before{content:"";position:absolute;left:14%;right:14%;top:4%;height:44%;border-radius:50%;z-index:3;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.05))}
+.orb::after{content:"";position:absolute;inset:0;border-radius:50%;z-index:3;box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
+@media (hover:hover) and (pointer:fine){.orb-tab:hover .orb{transform:translateY(-5px) scale(1.05)}}
+.orb-tab:active .orb{transform:scale(.95)}
+.orb-tab[aria-selected="true"] .orb{transform:translateY(-8px) scale(1.1);box-shadow:0 0 0 2px #fff,0 0 26px 6px rgba(127,240,255,.75),0 18px 30px -12px rgba(0,0,0,.7)}
+.orb svg{position:absolute;inset:0;width:100%;height:100%}
+.o-water{background:radial-gradient(circle at 50% 80%,#0d5fb4,#2E9BE8 60%,#8fdcff)}
+.o-sky{background:linear-gradient(180deg,#1a7fd8,#7fd0ff 80%)}
+.o-grass{background:linear-gradient(180deg,#3aa0ee 0 50%,transparent 50%),radial-gradient(ellipse at 50% 70%,#9be35a,#3b9b1c 70%)}
+.o-glass{background:radial-gradient(circle at 50% 70%,#e9f8ff,#bfe6ff 55%,#7cc6f2)}
+.o-aurora{background:radial-gradient(circle at 50% 110%,#0f3c78,#071b3c 70%)}
+.o-fish{background:radial-gradient(circle at 50% 30%,#7be6ef,#1489b8 75%)}
+.anim-bub{animation:bubUp 3.2s ease-in infinite}
+.anim-bub:nth-of-type(2){animation-delay:-1.1s}.anim-bub:nth-of-type(3){animation-delay:-2.2s}
+@keyframes bubUp{from{transform:translateY(30px);opacity:0}20%{opacity:1}to{transform:translateY(-70px);opacity:0}}
+.anim-cloud{animation:cloudSlide 9s ease-in-out infinite alternate}
+@keyframes cloudSlide{to{transform:translateX(14px)}}
+.anim-ribbon{animation:ribbon 6s ease-in-out infinite alternate}
+.anim-swim{animation:swim 5s ease-in-out infinite alternate}
+@keyframes swim{to{transform:translate(10px,-6px)}}
+.anim-sway{transform-origin:50% 100%;animation:sway 3.4s ease-in-out infinite alternate}
+.anim-glint{animation:glint 3.6s var(--ease-io) infinite}
+@keyframes glint{0%,60%{transform:translateX(-140%) skewX(-20deg)}100%{transform:translateX(240%) skewX(-20deg)}}
+
+.panel-stage{display:grid}
+.ing-panel{grid-area:1/1;display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:clamp(22px,4vw,52px);align-items:center;padding:clamp(22px,4vw,40px)}
+.ing-panel[hidden]{display:none}
+.ing-panel .orb{box-shadow:0 0 0 1px rgba(10,74,140,.25),0 30px 40px -20px rgba(10,74,140,.6),inset 0 -20px 40px rgba(0,40,90,.25)}
+.ing-panel h3{font-family:"Mukta",var(--font);font-size:clamp(1.7rem,2.4vw + .6rem,2.4rem);font-weight:300;letter-spacing:-.02em;margin-bottom:.35em;color:#0b3a6b}
+.ing-panel p{max-width:56ch}
+.seen{font-size:.95rem;color:var(--ink-soft);margin:0}
+.seen b{color:var(--ink)}
+
+/* --- Timeline window (horizontal on desktop) --- */
+.tl-sec{padding:clamp(60px,8vw,90px) 0}
+.tl-win .win-body{overflow:hidden}
+.tl-head{padding:clamp(20px,3vw,32px) clamp(20px,3vw,36px) 0}
+.tl-viewport{overflow:hidden;padding:26px 0 20px}
+.tl-track{display:flex;gap:22px;padding:0 clamp(20px,3vw,36px);width:max-content;will-change:transform}
+.tl-card{position:relative;width:min(340px,78vw);flex:none;border-radius:14px;padding:22px 22px 24px;
+  background:linear-gradient(180deg,#ffffff,#e9f6ff);border:1px solid #b9d7ee;
+  box-shadow:inset 0 1px 0 #fff,0 14px 28px -16px rgba(10,60,120,.55);transition:transform 400ms var(--ease-out),box-shadow 400ms ease}
+.tl-card::before{content:"";position:absolute;left:0;right:0;top:0;height:46%;border-radius:14px 14px 50% 50%/14px 14px 22px 22px;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0));pointer-events:none}
+.tl-card.lit{transform:translateY(-8px);box-shadow:inset 0 1px 0 #fff,0 0 0 2px rgba(95,224,232,.8),0 20px 34px -14px rgba(10,60,120,.6)}
+.t-year{position:relative;font-family:"Mukta",var(--font);font-size:clamp(2rem,2.6vw + .6rem,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1;
+  color:transparent;background:linear-gradient(180deg,#6dcbff,#1d86de 48%,#0a57a8 51%,#3aa6f0);-webkit-background-clip:text;background-clip:text;font-variant-numeric:lining-nums}
+.tl-card h3{position:relative;font-size:1.25rem;margin:.35em 0 .45em}
+.tl-card p{position:relative;color:var(--ink-soft);margin:0;font-size:.98rem}
+.tl-card.flat{border-radius:2px;background:#f1f3f5;border-color:#d4dbe1;box-shadow:none}
+.tl-card.flat::before{display:none}
+.tl-card.flat .t-year{background:none;color:#6f7f8d}
+.tl-card.flat.lit{box-shadow:0 0 0 2px #6f7f8d;transform:none}
+.tl-tube{position:relative;margin:0 clamp(20px,3vw,36px) 26px;height:18px;border-radius:999px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(205,236,255,.7) 45%,rgba(255,255,255,.95));box-shadow:0 0 0 1px rgba(10,74,140,.25),inset 0 2px 6px rgba(10,74,140,.18)}
+.tl-fill{position:absolute;inset:0;transform-origin:left;transform:scaleX(0);background:linear-gradient(180deg,#9ff3ff,#2E9BE8 50%,#1767c4 52%,#5fc2f5)}
+.tl-fill::after{content:"";position:absolute;inset:3px 0 auto;height:4px;background:rgba(255,255,255,.6);border-radius:4px}
+
+/* --- Why (aurora night, no window) --- */
+.why{color:#fff;padding:clamp(100px,14vw,170px) 0}
+.manifesto{font-family:"Mukta",var(--font);font-size:clamp(2.1rem,4.8vw + .4rem,4.6rem);line-height:1.06;font-weight:300;letter-spacing:-.03em;max-width:19ch;margin-bottom:1.3em;
+  text-shadow:0 0 30px rgba(127,240,255,.35)}
+.manifesto b{font-weight:800}
+.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,32px)}
+.reason{border-radius:16px;padding:24px;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.04) 50%,rgba(255,255,255,.08));
+  border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 20px 40px -20px rgba(0,0,0,.6)}
+.reason .ico{width:46px;height:46px;margin-bottom:14px}
+.reason h3{font-size:1.3rem;margin-bottom:.4em;color:#c9f7ff}
+.reason p{color:rgba(235,247,255,.9);margin:0}
+
+/* --- Lab --- */
+.lab-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(22px,4vw,44px)}
+.switch{appearance:none;border:0;background:none;padding:0;display:inline-flex;align-items:center;gap:14px;margin:1.3em 0 1.1em;cursor:pointer;font-weight:600}
+.switch .track{position:relative;width:150px;height:48px;border-radius:999px;flex:none;
+  background:linear-gradient(180deg,#0e3a68,#2a6db0);box-shadow:inset 0 3px 8px rgba(0,0,0,.45),0 0 0 1px rgba(0,30,70,.6),0 1px 0 rgba(255,255,255,.8)}
+.switch .track::after{content:"";position:absolute;left:8px;right:8px;bottom:3px;height:40%;border-radius:999px;background:linear-gradient(180deg,transparent,rgba(150,220,255,.35))}
+.switch .yr{position:absolute;top:50%;transform:translateY(-50%);font-size:.86rem;font-weight:800;color:#bfe6ff;text-shadow:0 1px 1px rgba(0,0,0,.4)}
+.switch .y1{left:18px}.switch .y2{right:18px}
+.switch .knob{position:absolute;z-index:1;top:4px;left:4px;width:72px;height:40px;border-radius:999px;display:grid;place-items:center;font-size:.9rem;font-weight:800;color:#fff;overflow:hidden;
+  text-shadow:0 1px 1px rgba(0,50,0,.5);border:1px solid #2C7E12;background:linear-gradient(180deg,#b6f07a,#3fa21c);
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 4px 10px -2px rgba(0,0,0,.5),0 0 14px rgba(139,224,74,.6);
+  transition:transform 400ms var(--ease-io)}
+.switch .knob::before{content:"";position:absolute;inset:1px 6px 50% 6px;border-radius:999px 999px 45% 45%;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.15))}
+.switch .knob span{position:relative}
+.switch[aria-pressed="true"] .knob{transform:translateX(70px)}
+.lab-caption p{transition:opacity 200ms ease}
+.lab-caption .swap-out{opacity:0}
+
+.mock{border-radius:14px;overflow:hidden;max-width:540px;width:100%;justify-self:center;border:1px solid rgba(0,35,80,.5);
+  background:linear-gradient(180deg,#eaf6ff,#cfe8fb);box-shadow:0 24px 44px -20px rgba(0,30,80,.6);
+  transition:border-radius 400ms var(--ease-io),box-shadow 400ms ease,background-color 400ms ease}
+.mock [data-i]{transition-delay:calc(var(--i)*90ms)}
+.mock-top{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;font-size:.85rem;color:#06223f;
+  background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(190,228,255,.6) 50%,rgba(150,210,250,.55) 51%,rgba(190,230,255,.7));border-bottom:1px solid rgba(10,74,140,.2);
+  transition:background 400ms ease}
+.mock-body{padding:20px;display:grid;gap:18px}
+.mock-search{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;font-size:.9rem;color:var(--ink-soft);
+  background:linear-gradient(180deg,#e9f5fd,#fff 60%);box-shadow:inset 0 2px 4px rgba(10,74,140,.18),0 0 0 1px rgba(10,74,140,.25);transition:border-radius 400ms ease,box-shadow 400ms ease,background 400ms ease}
+.mock-search svg{width:16px;height:16px;flex:none}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.app{display:grid;justify-items:center;gap:6px;font-size:.8rem;font-weight:600;color:var(--ink-soft)}
+.app-ico{position:relative;width:100%;max-width:74px;aspect-ratio:1;border-radius:22%;display:grid;place-items:center;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(0,0,0,.2),0 8px 14px -6px rgba(10,40,80,.6),inset 0 -6px 12px rgba(0,0,0,.18);
+  transition:border-radius 400ms var(--ease-io),box-shadow 400ms ease,background 400ms ease}
+.app-ico::before{content:"";position:absolute;left:6%;right:6%;top:3%;height:48%;border-radius:40% 40% 50% 50%/30% 30% 70% 70%;
+  background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.1));transition:opacity 300ms ease;transition-delay:inherit}
+.app-ico svg{position:relative;width:52%;height:52%;filter:drop-shadow(0 2px 1px rgba(0,0,0,.3))}
+.a1{background:linear-gradient(180deg,#ffb347,#f0730f)}.a2{background:linear-gradient(180deg,#6fd0ff,#0f6fc8)}
+.a3{background:linear-gradient(180deg,#9be35a,#2f8a1a)}.a4{background:linear-gradient(180deg,#ff8fb3,#d02a66)}
+.player{display:flex;align-items:center;gap:14px}
+.play{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#9be35a,#2f8a1a);box-shadow:0 0 0 1px #2c7e12,0 6px 12px -4px rgba(30,100,10,.6);transition:border-radius 400ms ease,box-shadow 400ms ease,background 400ms ease}
+.play::before{content:"";position:absolute;left:10%;right:10%;top:4%;height:46%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.1));transition:opacity 300ms ease;transition-delay:inherit}
+.play svg{width:40%;height:40%;position:relative;margin-left:8%}
+.progress{flex:1;height:14px;border-radius:999px;overflow:hidden;position:relative;
+  background:linear-gradient(180deg,#d8ecf8,#f6fbff);box-shadow:inset 0 1px 3px rgba(10,74,140,.3),0 0 0 1px rgba(10,74,140,.2);transition:border-radius 400ms ease,box-shadow 400ms ease,background 400ms ease}
+.progress i{position:absolute;inset:0 38% 0 0;border-radius:inherit;background:linear-gradient(180deg,#9fe6ff,#2E9BE8 50%,#1f7fd6 52%,#5fc2f5);transition:background 400ms ease;transition-delay:inherit}
+.progress i::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.3) 0 8px,transparent 8px 16px);background-size:22px 100%;animation:stripes .8s linear infinite;transition:opacity 300ms ease}
+@keyframes stripes{to{background-position:22px 0}}
+.mock-actions{display:flex;gap:10px;flex-wrap:wrap}
+.mock .gloss-btn{font-size:.9rem;min-height:38px;padding:.45em 1.3em .5em;transition:border-radius 400ms ease,box-shadow 400ms ease,background 400ms ease}
+.mock .gloss-btn::before,.mock .gloss-btn::after{transition:opacity 300ms ease}
+/* flat */
+.mock.flat{border-radius:2px;box-shadow:0 0 0 1px #d5dde3;background:#fff;border-color:#d5dde3}
+.mock.flat .mock-top{background:#fff;border-bottom-color:#e6ebef}
+.mock.flat .mock-search{background:#f1f4f6;box-shadow:none;border-radius:2px}
+.mock.flat .app-ico{border-radius:4px;box-shadow:none}
+.mock.flat .app-ico::before,.mock.flat .play::before,.mock.flat .gloss-btn::before,.mock.flat .gloss-btn::after,.mock.flat .progress i::after{opacity:0}
+.mock.flat .app-ico svg{filter:none}
+.mock.flat .a1{background:#f0730f}.mock.flat .a2{background:#0f6fc8}.mock.flat .a3{background:#2f8a1a}.mock.flat .a4{background:#d02a66}
+.mock.flat .play{background:#2f8a1a;box-shadow:none;border-radius:4px}
+.mock.flat .progress{background:#e6ebef;box-shadow:none;border-radius:0}
+.mock.flat .progress i{background:#0f6fc8}
+.mock.flat .gloss-btn{background:#0f6fc8;border-color:transparent;border-radius:2px;box-shadow:none;text-shadow:none}
+.mock.flat .gloss-btn.alt{background:#e6ebef;color:var(--ink)}
+
+/* ===================================================================
+   AQUARIUM FOOTER
+=================================================================== */
+.aquarium{position:relative;overflow:hidden;color:#fff;padding:clamp(110px,15vw,170px) 0 50px;
+  background:linear-gradient(180deg,#5fd3ec 0%,#1d9cc9 35%,#0b6aa0 75%,#084e7c)}
+.wave{position:absolute;top:-1px;left:0;width:200%;height:70px;animation:waveMove 16s linear infinite}
+.wave.w2{opacity:.5;animation-duration:24s;animation-direction:reverse;top:6px}
+@keyframes waveMove{to{transform:translateX(-50%)}}
+.rays{position:absolute;inset:0;pointer-events:none;opacity:.25;
+  background:repeating-linear-gradient(100deg,transparent 0 60px,rgba(255,255,255,.5) 60px 90px,transparent 90px 170px);
+  -webkit-mask:linear-gradient(180deg,#000,transparent 80%);mask:linear-gradient(180deg,#000,transparent 80%);animation:rays 10s ease-in-out infinite alternate}
+@keyframes rays{to{transform:translateX(60px) skewX(-4deg)}}
+.caustic{position:absolute;inset:-20%;opacity:.16;pointer-events:none;
+  background:radial-gradient(ellipse 18% 8% at 20% 30%,#fff,transparent 70%),radial-gradient(ellipse 14% 6% at 60% 20%,#fff,transparent 70%),radial-gradient(ellipse 22% 7% at 80% 60%,#fff,transparent 70%),radial-gradient(ellipse 16% 6% at 35% 75%,#fff,transparent 70%);
+  animation:caustic 12s ease-in-out infinite alternate}
+@keyframes caustic{to{transform:translate(4%,3%) rotate(3deg) scale(1.06)}}
+.fish{position:absolute;width:clamp(70px,9vw,120px);pointer-events:none;animation:fishSwim var(--t,22s) linear var(--d,0s) infinite}
+.fish svg{animation:fishWiggle 1.1s ease-in-out infinite alternate}
+@keyframes fishSwim{0%{transform:translateX(-20vw) scaleX(1)}49.9%{transform:translateX(110vw) scaleX(1)}50%{transform:translateX(110vw) scaleX(-1)}100%{transform:translateX(-20vw) scaleX(-1)}}
+@keyframes fishWiggle{to{transform:translateY(6px) rotate(3deg)}}
+.seabed{position:absolute;left:0;right:0;bottom:0;width:100%;height:90px;pointer-events:none}
+.weed{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}
+.weed:nth-child(2n){animation-duration:5.2s;animation-delay:-1s}
+.aq-content{position:relative;z-index:2;text-align:center}
+.aq-content h2{font-family:"Mukta",var(--font);font-size:clamp(2rem,4vw + .5rem,3.4rem);font-weight:300;margin-bottom:.4em;text-shadow:0 2px 10px rgba(0,40,90,.4)}
+.aq-content h2 b{font-weight:800}
+.aq-content p{max-width:52ch;margin:0 auto 1.6em;color:rgba(240,252,255,.95)}
+.aq-foot{position:relative;z-index:2;margin-top:clamp(70px,9vw,120px);text-align:center;font-size:.88rem;color:rgba(230,248,255,.85)}
+.aq-bubble{position:absolute;bottom:-20px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 32% 28%,#fff 0 12%,rgba(255,255,255,.2) 28%,transparent 36%),radial-gradient(circle,transparent 58%,rgba(255,255,255,.6) 70%,transparent 74%);
+  animation:aqRise var(--t,8s) ease-in var(--d,0s) infinite}
+@keyframes aqRise{from{transform:translate(0,0)}50%{transform:translate(10px,-45vh)}to{transform:translate(-6px,-100vh);opacity:.2}}
+
+/* ===================================================================
+   TASKBAR + START MENU + BALLOON
+=================================================================== */
+.taskbar{position:fixed;left:0;right:0;bottom:0;z-index:120;height:var(--taskbar);display:flex;align-items:center;gap:6px;padding:0 0 0 6px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.06) 45%,rgba(0,0,0,.08) 46%,rgba(0,0,0,.18)),
+    rgba(14,48,92,.86);
+  border-top:1px solid rgba(255,255,255,.45);box-shadow:0 -1px 0 rgba(0,20,50,.6),0 -10px 30px -10px rgba(0,20,60,.5)}
+@supports (backdrop-filter:blur(1px)){.taskbar{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.06) 45%,rgba(0,0,0,.08) 46%,rgba(0,0,0,.18)),rgba(14,48,92,.55);
+  -webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6)}}
+.start-orb{appearance:none;border:0;padding:0;cursor:pointer;position:relative;width:52px;height:52px;margin-top:-10px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 115%,#c6f59a 0 30%,transparent 31%),radial-gradient(circle at 50% 30%,#bfeaff,#2E9BE8 55%,#0a3f80);
+  box-shadow:0 0 0 1px rgba(0,25,60,.8),0 0 0 3px rgba(255,255,255,.18),0 4px 10px rgba(0,0,0,.5);transition:box-shadow 200ms ease,transform 150ms var(--ease-out)}
+.start-orb::before{content:"";position:absolute;left:15%;right:15%;top:5%;height:44%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.08))}
+.start-orb svg{position:relative;width:46%;height:46%;filter:drop-shadow(0 1px 2px rgba(0,40,0,.6))}
+@media (hover:hover){.start-orb:hover{box-shadow:0 0 0 1px rgba(0,25,60,.8),0 0 0 3px rgba(255,255,255,.3),0 0 22px 6px rgba(127,240,255,.8)}}
+.start-orb:active{transform:scale(.95)}
+.tasks{flex:1;min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 4px}
+.tasks::-webkit-scrollbar{display:none}
+.task{--hx:50%;position:relative;display:flex;align-items:center;gap:9px;height:44px;min-width:44px;padding:0 14px 0 8px;border-radius:5px;flex:none;
+  color:#fff;text-decoration:none;font-size:.88rem;text-shadow:0 1px 2px rgba(0,0,0,.6);border:1px solid transparent;
+  transition:background-color 150ms ease,border-color 150ms ease,box-shadow 150ms ease}
+.task .ico{width:28px;height:28px}
+.task::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;pointer-events:none;
+  background:radial-gradient(circle at var(--hx) 100%,rgba(127,240,255,.65),transparent 65%);transition:opacity 150ms ease}
+@media (hover:hover){.task:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.1)}.task:hover::after{opacity:1}}
+.task[aria-current="true"]{border-color:rgba(255,255,255,.55);background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.1) 50%,rgba(255,255,255,.04) 51%,rgba(255,255,255,.16));
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),0 0 12px rgba(127,240,255,.35)}
+.tray{display:flex;align-items:center;gap:2px;height:100%;padding:0 4px 0 10px;border-left:1px solid rgba(0,0,0,.3);box-shadow:inset 1px 0 0 rgba(255,255,255,.15);color:#fff}
+.tray-btn{appearance:none;border:1px solid transparent;background:none;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;border-radius:4px;color:#fff;transition:background-color 150ms ease,border-color 150ms ease}
+@media (hover:hover){.tray-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}}
+.tray-btn svg{width:20px;height:20px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.tray-btn[aria-pressed="true"] .spk{opacity:.35}
+.clock{display:grid;justify-items:center;padding:0 10px;font-size:.8rem;line-height:1.25;text-shadow:0 1px 2px rgba(0,0,0,.6);font-variant-numeric:tabular-nums;white-space:nowrap}
+.show-desktop{width:14px;height:100%;border-left:1px solid rgba(255,255,255,.3);background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.2));display:block;transition:background-color 150ms ease}
+@media (hover:hover){.show-desktop:hover{background:rgba(255,255,255,.35)}}
+
+.start-menu{position:fixed;left:6px;bottom:calc(var(--taskbar) + 4px);z-index:130;width:min(520px,calc(100vw - 12px));display:grid;grid-template-columns:1.25fr 1fr;
+  border-radius:10px;padding:8px;border:1px solid rgba(0,20,50,.7);
+  background:linear-gradient(112deg,transparent 30%,rgba(255,255,255,.2) 31%,transparent 36%),linear-gradient(180deg,rgba(40,90,150,.92),rgba(14,48,92,.95));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 20px 50px rgba(0,10,40,.6);
+  transform-origin:0 100%;opacity:0;transform:translateY(10px) scale(.97);visibility:hidden;
+  transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out),visibility 0s linear 200ms}
+@supports (backdrop-filter:blur(1px)){.start-menu{background:linear-gradient(112deg,transparent 30%,rgba(255,255,255,.2) 31%,transparent 36%),linear-gradient(180deg,rgba(40,90,150,.7),rgba(14,48,92,.8));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}}
+.start-menu.open{opacity:1;transform:none;visibility:visible;transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out),visibility 0s}
+.sm-left{background:#fff;border-radius:5px;border:1px solid rgba(0,20,50,.6);display:flex;flex-direction:column;overflow:hidden}
+.sm-list{list-style:none;margin:0;padding:6px;flex:1}
+.sm-list a{display:flex;align-items:center;gap:10px;min-height:44px;padding:5px 10px;border-radius:3px;text-decoration:none;border:1px solid transparent;font-size:.95rem;transition:background-color 150ms ease}
+.sm-list a:hover,.sm-list a:focus-visible{border-color:#7da2ce;background:linear-gradient(180deg,#f2f8fe,#d9ebfa);outline:none}
+.sm-list small{display:block;font-size:.78rem;color:var(--ink-soft);line-height:1.2}
+.sm-list li[hidden]{display:none}
+.sm-empty{padding:10px 14px;font-size:.88rem;color:var(--ink-soft)}
+.sm-search{margin:6px;display:flex;align-items:center;gap:6px;padding:0 10px;height:34px;border:1px solid #8eaec9;border-radius:3px;background:#fff}
+.sm-search svg{width:15px;height:15px;color:#5a7a99;flex:none}
+.sm-search input{border:0;outline:0;font:inherit;font-size:.9rem;width:100%;background:transparent;color:var(--ink)}
+.sm-right{padding:10px 10px 6px 16px;color:#fff;display:flex;flex-direction:column;gap:6px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.sm-pic{width:64px;height:64px;border-radius:8px;margin:0 auto 6px;border:3px solid rgba(255,255,255,.85);box-shadow:0 4px 10px rgba(0,0,0,.4);
+  background:linear-gradient(180deg,#3aa0ee 0 50%,transparent 50%),radial-gradient(ellipse at 50% 80%,#9be35a,#3b9b1c 70%)}
+.sm-right dl{margin:0;font-size:.84rem}
+.sm-right dt{opacity:.75}
+.sm-right dd{margin:0 0 6px;font-weight:600}
+.sm-power{margin-top:auto;align-self:flex-end}
+
+.balloon{position:fixed;right:10px;bottom:calc(var(--taskbar) + 12px);z-index:125;width:min(330px,calc(100vw - 20px));padding:14px 16px 14px;border-radius:8px;
+  background:linear-gradient(180deg,#fff,#e4f0fa);border:1px solid #5a7a99;box-shadow:0 10px 28px rgba(0,20,50,.45);font-size:.9rem;
+  opacity:0;transform:translateY(10px);visibility:hidden;transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out),visibility 0s linear 200ms}
+.balloon.open{opacity:1;transform:none;visibility:visible;transition:opacity 300ms var(--ease-out),transform 300ms var(--ease-out),visibility 0s}
+.balloon::after{content:"";position:absolute;right:120px;bottom:-9px;width:16px;height:16px;background:#e4f0fa;border-right:1px solid #5a7a99;border-bottom:1px solid #5a7a99;transform:rotate(45deg)}
+.balloon h4{display:flex;align-items:center;gap:8px;margin:0 28px 6px 0;font-size:.95rem}
+.balloon h4 .ico{width:22px;height:22px}
+.balloon p{margin:0 0 10px;color:var(--ink-soft)}
+.balloon .x{position:absolute;right:4px;top:4px;width:36px;height:36px;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:4px}
+.balloon .x:hover{background:rgba(0,0,0,.06)}
+.balloon .dlg-btn{min-height:36px}
+
+/* ===================================================================
+   RESPONSIVE
+=================================================================== */
+@media (max-width:1100px){.gadgets{display:none}.hero-inner{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .props-grid,.lab-grid{grid-template-columns:1fr}
+  .big-orb-wrap{max-width:260px;justify-self:center}
+  .reasons{grid-template-columns:1fr}
+  .ing-panel{grid-template-columns:1fr}
+  .ing-panel .orb{max-width:160px}
+  .task .lbl{display:none}
+  .task{padding:0 8px}
+  .tl-track{flex-direction:column;width:auto}
+  .tl-card{width:auto}
+  .tl-tube{display:none}
+  .sticker{right:-8px;top:-40px;width:104px;height:104px;font-size:.82rem}
+}
+@media (max-width:560px){
+  .hero{padding-top:56px}
+  .orb-tabs{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;row-gap:26px}
+  .apps{gap:10px}
+  .etym-plus{display:none}
+  .start-menu{grid-template-columns:1fr}
+  .sm-right{display:none}
+  .clock .date{display:none}
+  .cmd .lbl{display:none}
+  .explorer-bar .address{font-size:.8rem}
+}
+</style>
+</head>
+<body>
+
+<a class="sr" href="#que-era">Saltar al contenido</a>
+
+<!-- ================= BOOT ================= -->
+<div id="boot" aria-hidden="true">
+  <svg class="boot-aurora" viewBox="0 0 1440 800" preserveAspectRatio="none">
+    <defs><linearGradient id="ba" x1="0" x2="1"><stop offset="0" stop-color="#5fe0e8" stop-opacity="0"/><stop offset=".5" stop-color="#5fe0e8"/><stop offset="1" stop-color="#8be04a" stop-opacity="0"/></linearGradient>
+    <filter id="bglow"><feGaussianBlur stdDeviation="14"/></filter></defs>
+    <path d="M0 560 C 320 420, 620 640, 940 500 S 1300 430, 1440 520" fill="none" stroke="url(#ba)" stroke-width="60" opacity=".35" filter="url(#bglow)"/>
+    <path d="M0 610 C 360 520, 700 680, 1000 580 S 1300 540, 1440 600" fill="none" stroke="url(#ba)" stroke-width="10" opacity=".7"/>
+  </svg>
+  <div class="boot-center">
+    <div class="boot-orb"></div>
+    <div class="boot-name">Frutiger Aero</div>
+    <div class="boot-bar"><i></i><i></i><i></i></div>
+    <div class="boot-hint">Iniciando el recuerdo…</div>
+  </div>
+</div>
+
+<!-- ================= FIXED WALLPAPER ================= -->
+<div class="wallpaper" aria-hidden="true">
+  <div class="wp-layer wp-sky on" data-wp="sky"></div>
+  <div class="wp-layer wp-teal" data-wp="teal"></div>
+  <div class="wp-layer wp-blue" data-wp="blue"></div>
+  <div class="wp-layer wp-aurora" data-wp="aurora"></div>
+  <div class="wp-layer wp-dawn" data-wp="dawn"></div>
+  <svg class="wp-swoosh" viewBox="0 0 1600 900" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="sw1" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="sw2" x1="0" x2="1"><stop offset="0" stop-color="#9ff6ff" stop-opacity="0"/><stop offset=".6" stop-color="#9ff6ff" stop-opacity=".9"/><stop offset="1" stop-color="#b6f07a" stop-opacity="0"/></linearGradient>
+      <filter id="swglow" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+    </defs>
+    <path d="M-50 640 C 300 420, 700 760, 1100 520 S 1550 380, 1700 460" fill="none" stroke="url(#sw1)" stroke-width="90" opacity=".18" filter="url(#swglow)"/>
+    <path d="M-50 660 C 300 440, 700 780, 1100 540 S 1550 400, 1700 480" fill="none" stroke="url(#sw1)" stroke-width="3" opacity=".9"/>
+    <path d="M-50 700 C 340 520, 760 820, 1140 600 S 1560 470, 1700 540" fill="none" stroke="url(#sw2)" stroke-width="14" opacity=".55" filter="url(#swglow)"/>
+    <path d="M-50 720 C 340 540, 760 840, 1140 620 S 1560 490, 1700 560" fill="none" stroke="url(#sw2)" stroke-width="2" opacity=".9"/>
+    <path d="M-50 260 C 400 120, 900 380, 1700 160" fill="none" stroke="url(#sw1)" stroke-width="40" opacity=".12" filter="url(#swglow)"/>
+  </svg>
+  <div id="bokeh"></div>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top" data-wp="sky">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="flares" aria-hidden="true"><i class="flare f1"></i><i class="flare f2"></i><i class="flare f3"></i><i class="flare f4"></i></div>
+
+  <div class="clouds" aria-hidden="true">
+    <div class="cloud-layer l1">
+      <svg viewBox="0 0 1200 160"><g fill="#fff"><ellipse cx="160" cy="90" rx="120" ry="34"/><ellipse cx="220" cy="70" rx="70" ry="40"/><ellipse cx="740" cy="60" rx="140" ry="28"/><ellipse cx="800" cy="44" rx="60" ry="30"/></g></svg>
+      <svg viewBox="0 0 1200 160"><g fill="#fff"><ellipse cx="160" cy="90" rx="120" ry="34"/><ellipse cx="220" cy="70" rx="70" ry="40"/><ellipse cx="740" cy="60" rx="140" ry="28"/><ellipse cx="800" cy="44" rx="60" ry="30"/></g></svg>
+    </div>
+    <div class="cloud-layer l2">
+      <svg viewBox="0 0 1200 200"><g fill="#fff"><ellipse cx="420" cy="120" rx="170" ry="46"/><ellipse cx="380" cy="92" rx="80" ry="56"/><ellipse cx="480" cy="86" rx="70" ry="50"/><ellipse cx="1020" cy="140" rx="130" ry="36"/><ellipse cx="1060" cy="112" rx="64" ry="44"/></g></svg>
+      <svg viewBox="0 0 1200 200"><g fill="#fff"><ellipse cx="420" cy="120" rx="170" ry="46"/><ellipse cx="380" cy="92" rx="80" ry="56"/><ellipse cx="480" cy="86" rx="70" ry="50"/><ellipse cx="1020" cy="140" rx="130" ry="36"/><ellipse cx="1060" cy="112" rx="64" ry="44"/></g></svg>
+    </div>
+    <div class="cloud-layer l3">
+      <svg viewBox="0 0 1200 220"><g fill="#fff"><ellipse cx="140" cy="150" rx="200" ry="52"/><ellipse cx="120" cy="110" rx="90" ry="64"/><ellipse cx="230" cy="118" rx="80" ry="54"/><ellipse cx="760" cy="170" rx="180" ry="40"/><ellipse cx="790" cy="138" rx="80" ry="50"/></g></svg>
+      <svg viewBox="0 0 1200 220"><g fill="#fff"><ellipse cx="140" cy="150" rx="200" ry="52"/><ellipse cx="120" cy="110" rx="90" ry="64"/><ellipse cx="230" cy="118" rx="80" ry="54"/><ellipse cx="760" cy="170" rx="180" ry="40"/><ellipse cx="790" cy="138" rx="80" ry="50"/></g></svg>
+    </div>
+  </div>
+
+  <svg class="swooshes" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="hs1" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <filter id="hglow" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
+    </defs>
+    <g class="sw"><path class="draw" d="M-40 600 C 260 430, 640 700, 980 520 S 1380 380, 1480 430" fill="none" stroke="url(#hs1)" stroke-width="40" opacity=".35" filter="url(#hglow)"/><path class="draw" d="M-40 600 C 260 430, 640 700, 980 520 S 1380 380, 1480 430" fill="none" stroke="url(#hs1)" stroke-width="3"/></g>
+    <g class="sw"><path class="draw" d="M-40 650 C 300 500, 660 760, 1000 590 S 1380 460, 1480 500" fill="none" stroke="url(#hs1)" stroke-width="1.5" opacity=".8"/></g>
+    <g class="sw"><path class="draw" d="M-40 690 C 320 560, 700 800, 1040 650 S 1400 530, 1480 560" fill="none" stroke="#bff8ff" stroke-width="12" opacity=".25" filter="url(#hglow)"/></g>
+  </svg>
+
+  <div class="hills" aria-hidden="true">
+    <svg class="hill-back" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <defs><linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fdc4c"/><stop offset="1" stop-color="#3f9a1f"/></linearGradient></defs>
+      <path d="M0 180 C 260 60, 520 70, 760 150 S 1220 90, 1440 130 L1440 320 L0 320Z" fill="url(#hb)" opacity=".85"/>
+    </svg>
+    <svg class="hill-front" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="hf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6f07a"/><stop offset=".25" stop-color="#6cc72a"/><stop offset="1" stop-color="#2f8a1a"/></linearGradient>
+        <linearGradient id="hsl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      </defs>
+      <path d="M0 240 C 300 150, 620 140, 900 210 S 1300 200, 1440 170 L1440 320 L0 320Z" fill="url(#hf)"/>
+      <path d="M0 240 C 300 150, 620 140, 900 210 S 1300 200, 1440 170" fill="none" stroke="url(#hsl)" stroke-width="4"/>
+    </svg>
+    <svg class="grass-fg" id="grass" viewBox="0 0 1440 120" preserveAspectRatio="none"></svg>
+  </div>
+
+  <svg class="butterfly" id="bf1" viewBox="0 0 60 50" aria-hidden="true">
+    <defs><radialGradient id="bw" cx=".3" cy=".3"><stop offset="0" stop-color="#bff3ff"/><stop offset=".5" stop-color="#2E9BE8"/><stop offset="1" stop-color="#0a3f80"/></radialGradient></defs>
+    <g class="wl"><path d="M30 25 C 18 2, 0 4, 4 20 C 6 28, 18 30, 30 25Z" fill="url(#bw)" stroke="#0a2a55"/><path d="M30 27 C 20 30, 10 44, 20 46 C 26 46, 30 36, 30 27Z" fill="url(#bw)" stroke="#0a2a55"/></g>
+    <g class="wr"><path d="M30 25 C 42 2, 60 4, 56 20 C 54 28, 42 30, 30 25Z" fill="url(#bw)" stroke="#0a2a55"/><path d="M30 27 C 40 30, 50 44, 40 46 C 34 46, 30 36, 30 27Z" fill="url(#bw)" stroke="#0a2a55"/></g>
+    <rect x="28.5" y="16" width="3" height="20" rx="1.5" fill="#0a2a55"/>
+  </svg>
+  <svg class="butterfly" id="bf2" viewBox="0 0 60 50" aria-hidden="true" style="width:32px">
+    <defs><radialGradient id="bw2" cx=".3" cy=".3"><stop offset="0" stop-color="#e8ffc4"/><stop offset=".55" stop-color="#8be04a"/><stop offset="1" stop-color="#2f8a1a"/></radialGradient></defs>
+    <g class="wl"><path d="M30 25 C 18 2, 0 4, 4 20 C 6 28, 18 30, 30 25Z" fill="url(#bw2)" stroke="#1c5a0c"/><path d="M30 27 C 20 30, 10 44, 20 46 C 26 46, 30 36, 30 27Z" fill="url(#bw2)" stroke="#1c5a0c"/></g>
+    <g class="wr"><path d="M30 25 C 42 2, 60 4, 56 20 C 54 28, 42 30, 30 25Z" fill="url(#bw2)" stroke="#1c5a0c"/><path d="M30 27 C 40 30, 50 44, 40 46 C 34 46, 30 36, 30 27Z" fill="url(#bw2)" stroke="#1c5a0c"/></g>
+    <rect x="28.5" y="16" width="3" height="20" rx="1.5" fill="#1c5a0c"/>
+  </svg>
+
+  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <div class="hero-window aero-win">
+      <div class="win-bar">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg></span>
+        <span class="title">Bienvenida — Frutiger Aero</span>
+        <span class="caps" aria-hidden="true"><i><svg viewBox="0 0 10 10"><path d="M1 8h8" stroke="#123" stroke-width="2"/></svg></i><i><svg viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="#123" stroke-width="1.6"/></svg></i><i><svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6" stroke="#fff" stroke-width="2"/></svg></i></span>
+      </div>
+      <div class="win-body">
+        <i class="dew" style="width:14px;height:17px;left:8%;top:-6px" aria-hidden="true"></i>
+        <i class="dew" style="width:9px;height:11px;left:12%;top:10px" aria-hidden="true"></i>
+        <i class="dew" style="width:18px;height:22px;right:30%;bottom:-8px" aria-hidden="true"></i>
+        <div class="sticker" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><defs><linearGradient id="stk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe14a"/><stop offset=".5" stop-color="#ff9a1f"/><stop offset="1" stop-color="#e65a00"/></linearGradient></defs>
+            <polygon fill="url(#stk)" stroke="#fff" stroke-width="2.5" points="50,2 58,14 72,8 74,22 88,24 84,38 97,46 86,56 94,70 80,72 78,86 64,82 56,95 48,84 36,94 32,80 18,82 20,68 6,62 16,52 4,42 18,36 14,22 28,22 30,8 44,14"/>
+            <ellipse cx="50" cy="36" rx="30" ry="16" fill="#fff" opacity=".35"/></svg>
+          <span>¡Ahora<br>con más<br>brillo!</span>
+        </div>
+        <h1 class="aero-title" id="heroTitle" aria-label="Frutiger Aero"><span class="row t1">Frutiger</span><span class="row t2">Aero</span></h1>
+        <p class="hero-lede">La estética que, entre 2004 y 2013, imaginó el futuro hecho de cristal, agua y cielo azul.</p>
+        <div class="hero-actions">
+          <a class="gloss-btn" href="#que-era">Empezar el recorrido</a>
+          <span class="hero-hint">Las burbujas se pueden explotar.</span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="gadgets" aria-label="Gadgets de escritorio">
+      <div class="gadget g-clock">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Reloj">
+          <defs>
+            <radialGradient id="cf" cx=".5" cy=".35"><stop offset="0" stop-color="#ffffff"/><stop offset=".8" stop-color="#d8eefc"/><stop offset="1" stop-color="#9cc9ea"/></radialGradient>
+            <linearGradient id="cr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f4ff"/><stop offset="1" stop-color="#3b7fbf"/></linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="47" fill="url(#cr)"/>
+          <circle cx="50" cy="50" r="41" fill="url(#cf)"/>
+          <g id="ticks" stroke="#2a5a88" stroke-linecap="round"></g>
+          <line id="hH" x1="50" y1="50" x2="50" y2="28" stroke="#0e2f4f" stroke-width="4" stroke-linecap="round"/>
+          <line id="hM" x1="50" y1="50" x2="50" y2="18" stroke="#0e2f4f" stroke-width="2.6" stroke-linecap="round"/>
+          <line id="hS" x1="50" y1="56" x2="50" y2="15" stroke="#e2533a" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="50" cy="50" r="3.2" fill="#e2533a"/>
+          <ellipse cx="50" cy="30" rx="32" ry="18" fill="#fff" opacity=".45"/>
+        </svg>
+      </div>
+      <div class="gadget g-weather">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <g class="sun-rays" stroke="#ffd54a" stroke-width="3" stroke-linecap="round"><path d="M32 6v6M32 40v6M12 26h6M46 26h6M18 12l4 4M42 36l4 4M18 40l4-4M42 16l4-4"/></g>
+          <circle cx="32" cy="26" r="10" fill="#ffd54a" stroke="#f0a800"/>
+          <g class="cloud-bob"><ellipse cx="38" cy="46" rx="20" ry="9" fill="#fff"/><ellipse cx="30" cy="40" rx="10" ry="9" fill="#fff"/><ellipse cx="42" cy="38" rx="9" ry="8" fill="#fff"/></g>
+        </svg>
+        <div><b>24°</b><span>Soleado</span></div>
+      </div>
+      <div class="gadget g-pops"><b id="popN">0</b>burbujas explotadas</div>
+    </aside>
+  </div>
+</header>
+
+<main>
+<!-- ================= QUÉ ERA ================= -->
+<section class="desk" id="que-era" data-wp="sky">
+  <div class="wrap">
+    <div class="aero-win" data-win>
+      <div class="win-bar">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="6.5" r="2"/><path d="M10 10h3v8h2v2H9v-2h2v-6h-1z"/></svg></span>
+        <span class="title">Propiedades de Frutiger Aero</span>
+        <span class="caps" aria-hidden="true"><i><svg viewBox="0 0 10 10"><path d="M1 8h8" stroke="#123" stroke-width="2"/></svg></i><i><svg viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="#123" stroke-width="1.6"/></svg></i><i><svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6" stroke="#fff" stroke-width="2"/></svg></i></span>
+      </div>
+      <div class="win-body">
+        <div class="props-grid">
+          <div class="big-orb-wrap" id="bigOrb" aria-hidden="true">
+            <div class="big-orb"><div class="orb-cloud"></div><div class="orb-hill back"></div><div class="orb-hill"></div><div class="orb-shine"></div><div class="orb-rim"></div></div>
+            <div class="shadow"></div>
+            <i class="orbit-bubble b1"></i><i class="orbit-bubble b2"></i><i class="orbit-bubble b3"></i>
+          </div>
+          <div>
+            <h2 class="h2" data-split>Un futuro <b>limpio, brillante y verde</b></h2>
+            <p class="lead" data-in>Frutiger Aero es la manera en que la tecnología se presentaba a mediados de los 2000: botones que parecían caramelos de cristal, fondos con burbujas y colinas imposibles, y la promesa de que lo digital iba a ser tan natural como el agua.</p>
+
+            <div class="tabs" role="tablist" aria-label="Propiedades" data-in>
+              <button class="tab" role="tab" id="pt-gen" aria-controls="pp-gen" aria-selected="true">General</button>
+              <button class="tab" role="tab" id="pt-ori" aria-controls="pp-ori" aria-selected="false" tabindex="-1">Origen del nombre</button>
+              <button class="tab" role="tab" id="pt-det" aria-controls="pp-det" aria-selected="false" tabindex="-1">Detalles</button>
+            </div>
+            <div class="tabpanel" role="tabpanel" id="pp-gen" aria-labelledby="pt-gen" data-in>
+              <p>No fue un movimiento con manifiesto ni con fundadores. Fue un ambiente compartido por sistemas operativos, móviles, reproductores de música, anuncios y salvapantallas, que durante casi una década hablaron el mismo idioma visual.</p>
+              <p>Su receta: naturaleza idealizada, materiales que brillan, mucho azul y verde, y una confianza total en que la tecnología iba a hacer del mundo un sitio mejor.</p>
+            </div>
+            <div class="tabpanel" role="tabpanel" id="pp-ori" aria-labelledby="pt-ori" hidden>
+              <div class="etym">
+                <div class="etym-part frutiger"><strong>Frutiger</strong><p>Por Adrian Frutiger, el tipógrafo suizo cuyas letras limpias y humanistas llenaban aeropuertos, señales y pantallas.</p></div>
+                <span class="etym-plus" aria-hidden="true">+</span>
+                <div class="etym-part aero"><strong>Aero</strong><p>Por la interfaz de cristal translúcido de los escritorios de 2007 a 2009, con ventanas que dejaban ver el fondo a través.</p></div>
+              </div>
+              <p class="note">Nadie lo llamaba así en su momento. El nombre se puso a posteriori, en 2017, cuando Sofi Lee y el Consumer Aesthetics Research Institute empezaron a catalogar las estéticas de consumo de aquellos años.</p>
+            </div>
+            <div class="tabpanel" role="tabpanel" id="pp-det" aria-labelledby="pt-det" hidden>
+              <table class="details">
+                <tr><th>Tipo</th><td>Estética de consumo y de interfaz</td></tr>
+                <tr><th>Época</th><td>Aproximadamente de 2004 a 2013</td></tr>
+                <tr><th>Colores</th><td><span class="swatches" aria-hidden="true"><i style="background:#2E9BE8"></i><i style="background:#5FE0E8"></i><i style="background:#6CC72A"></i><i style="background:#fff"></i></span>Azul cielo, aguamarina, verde césped, blanco</td></tr>
+                <tr><th>Materiales</th><td>Cristal, agua, cromo, plástico brillante</td></tr>
+                <tr><th>Tipografía</th><td>Sans humanistas: Frutiger, Segoe, Myriad</td></tr>
+                <tr><th>Sucesor</th><td>Diseño plano, a partir de 2012</td></tr>
+                <tr><th>Nombre acuñado</th><td>2017</td></tr>
+              </table>
+            </div>
+            <div class="dlg-actions" data-in><a class="dlg-btn default" href="#ingredientes">Aceptar</a></div>
+          </div>
+        </div>
+        <div class="win-status"><span>Frutiger Aero</span><span>Tamaño: toda una década</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INGREDIENTES ================= -->
+<section class="desk" id="ingredientes" data-wp="teal">
+  <div class="wrap">
+    <div class="aero-win" data-win>
+      <div class="win-bar">
+        <span class="ico teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2" fill="#0f8f9e"/><path d="M4 18l5-5 4 4 3-3 4 4z" fill="#0f8f9e"/></svg></span>
+        <span class="title">Galería de ingredientes</span>
+        <span class="caps" aria-hidden="true"><i><svg viewBox="0 0 10 10"><path d="M1 8h8" stroke="#123" stroke-width="2"/></svg></i><i><svg viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="#123" stroke-width="1.6"/></svg></i><i><svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6" stroke="#fff" stroke-width="2"/></svg></i></span>
+      </div>
+      <div class="win-body">
+        <div class="explorer-bar">
+          <button class="nav-orb" id="ingPrev" aria-label="Ingrediente anterior"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="nav-orb" id="ingNext" aria-label="Ingrediente siguiente"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="address" aria-hidden="true"><span>Equipo</span><span class="sep">›</span><span>Estéticas</span><span class="sep">›</span><span>Frutiger Aero</span><span class="sep">›</span><b id="crumb">Agua y burbujas</b></div>
+        </div>
+        <div class="cmd-bar">
+          <button class="cmd" id="slideshow" aria-pressed="false"><svg viewBox="0 0 16 16" fill="#1f7fd6"><path d="M4 2l10 6-10 6z"/></svg><span>Reproducir presentación</span></button>
+        </div>
+        <div class="gallery-stage">
+          <div class="orb-tabs" role="tablist" aria-label="Ingredientes del Frutiger Aero">
+            <button class="orb-tab" role="tab" id="tab-agua" aria-controls="p-agua" aria-selected="true">
+              <span class="orb o-water"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2" opacity=".85"><circle class="anim-bub" cx="34" cy="70" r="7"/><circle class="anim-bub" cx="60" cy="78" r="5"/><circle class="anim-bub" cx="50" cy="64" r="9"/></g></svg></span>
+              <span class="lbl">Agua y burbujas</span></button>
+            <button class="orb-tab" role="tab" id="tab-cielo" aria-controls="p-cielo" aria-selected="false" tabindex="-1">
+              <span class="orb o-sky"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="anim-cloud" fill="#fff"><ellipse cx="40" cy="60" rx="24" ry="9"/><ellipse cx="46" cy="52" rx="13" ry="11"/><ellipse cx="72" cy="40" rx="14" ry="5" opacity=".7"/></g></svg></span>
+              <span class="lbl">Cielo y nubes</span></button>
+            <button class="orb-tab" role="tab" id="tab-hierba" aria-controls="p-hierba" aria-selected="false" tabindex="-1">
+              <span class="orb o-grass"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="anim-sway"><path d="M50 100 C 48 80, 44 66, 34 56 C 46 60, 52 70, 52 100Z" fill="#c6f59a"/><path d="M54 100 C 56 78, 62 64, 74 58 C 64 68, 60 80, 58 100Z" fill="#8be04a"/></g></svg></span>
+              <span class="lbl">Hierba verde</span></button>
+            <button class="orb-tab" role="tab" id="tab-cristal" aria-controls="p-cristal" aria-selected="false" tabindex="-1">
+              <span class="orb o-glass"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="24" y="34" width="52" height="32" rx="16" fill="#2E9BE8"/><rect x="28" y="36" width="44" height="13" rx="7" fill="#fff" opacity=".75"/><rect class="anim-glint" x="20" y="30" width="12" height="40" fill="#fff" opacity=".6"/></svg></span>
+              <span class="lbl">Cristal brillante</span></button>
+            <button class="orb-tab" role="tab" id="tab-luz" aria-controls="p-luz" aria-selected="false" tabindex="-1">
+              <span class="orb o-aurora"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="anim-ribbon" fill="none" stroke-linecap="round"><path d="M6 64 C 30 40, 60 80, 94 50" stroke="#5fe0e8" stroke-width="7" opacity=".85"/><path d="M6 74 C 34 56, 62 88, 94 62" stroke="#8be04a" stroke-width="4" opacity=".75"/></g><circle cx="70" cy="30" r="3" fill="#fff"/></svg></span>
+              <span class="lbl">Luz y auroras</span></button>
+            <button class="orb-tab" role="tab" id="tab-peces" aria-controls="p-peces" aria-selected="false" tabindex="-1">
+              <span class="orb o-fish"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="anim-swim"><path d="M30 56 C 38 44, 58 42, 66 54 C 58 66, 38 66, 30 56Z" fill="#ff8a1f"/><path d="M66 54 L 80 44 L 78 64Z" fill="#ff6a00"/><path d="M42 50 L 46 58 M50 48 L 54 60" stroke="#fff" stroke-width="3"/><circle cx="36" cy="54" r="2" fill="#0e2f4f"/></g></svg></span>
+              <span class="lbl">Peces y vida</span></button>
+          </div>
+        </div>
+        <div class="panel-stage">
+          <div class="ing-panel" role="tabpanel" id="p-agua" aria-labelledby="tab-agua" tabindex="0">
+            <span class="orb o-water" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="none" stroke="#fff" stroke-width="1.5" opacity=".85"><circle class="anim-bub" cx="34" cy="70" r="7"/><circle class="anim-bub" cx="60" cy="78" r="5"/><circle class="anim-bub" cx="50" cy="64" r="9"/></g></svg></span>
+            <div><h3>Agua y burbujas</h3>
+              <p>Gotas que resbalaban por la pantalla, burbujas que subían sin prisa, superficies siempre mojadas y limpias. El agua era la metáfora perfecta de lo que la tecnología quería ser: transparente, fluida, viva.</p>
+              <p class="seen"><b>Dónde la veías:</b> fondos de pantalla, salvapantallas, iconos de reproductores y anuncios de móviles resistentes al agua.</p></div>
+          </div>
+          <div class="ing-panel" role="tabpanel" id="p-cielo" aria-labelledby="tab-cielo" tabindex="0" hidden>
+            <span class="orb o-sky" aria-hidden="true"><svg viewBox="0 0 100 100"><g class="anim-cloud" fill="#fff"><ellipse cx="40" cy="60" rx="24" ry="9"/><ellipse cx="46" cy="52" rx="13" ry="11"/><ellipse cx="72" cy="40" rx="14" ry="5" opacity=".7"/></g></svg></span>
+            <div><h3>Cielo y nubes</h3>
+              <p>Un azul imposible, saturado, con nubes de algodón. Comunicaba apertura y conexión sin cables: estar en la nube antes de que la nube fuera un modelo de negocio.</p>
+              <p class="seen"><b>Dónde lo veías:</b> pantallas de inicio de sesión, cajas de software, webs de proveedores de internet y logotipos con anillos orbitando.</p></div>
+          </div>
+          <div class="ing-panel" role="tabpanel" id="p-hierba" aria-labelledby="tab-hierba" tabindex="0" hidden>
+            <span class="orb o-grass" aria-hidden="true"><svg viewBox="0 0 100 100"><g class="anim-sway"><path d="M50 100 C 48 80, 44 66, 34 56 C 46 60, 52 70, 52 100Z" fill="#c6f59a"/><path d="M54 100 C 56 78, 62 64, 74 58 C 64 68, 60 80, 58 100Z" fill="#8be04a"/></g></svg></span>
+            <div><h3>Hierba verde</h3>
+              <p>Colinas de césped perfecto, hojas con rocío, brotes recién nacidos, alguna mariposa. La tecnología no venía a sustituir la naturaleza, sino a convivir con ella. Esa idea tiene hasta subgénero propio: el Frutiger Eco.</p>
+              <p class="seen"><b>Dónde la veías:</b> fondos de escritorio, campañas de energía «verde», anuncios de coches híbridos y portátiles.</p></div>
+          </div>
+          <div class="ing-panel" role="tabpanel" id="p-cristal" aria-labelledby="tab-cristal" tabindex="0" hidden>
+            <span class="orb o-glass" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="24" y="34" width="52" height="32" rx="16" fill="#2E9BE8"/><rect x="28" y="36" width="44" height="13" rx="7" fill="#fff" opacity=".75"/><rect class="anim-glint" x="20" y="30" width="12" height="40" fill="#fff" opacity=".6"/></svg></span>
+            <div><h3>Cristal brillante</h3>
+              <p>El reflejo en la mitad superior de cada botón, bordes translúcidos, sombras suaves y reflejos bajo los logotipos. Todo parecía de vidrio o de caramelo, y daban ganas de tocarlo. Era el esqueumorfismo en su versión más optimista.</p>
+              <p class="seen"><b>Dónde lo veías:</b> barras de tareas, botones de «Descargar», iconos de aplicaciones y webs de la Web 2.0.</p></div>
+          </div>
+          <div class="ing-panel" role="tabpanel" id="p-luz" aria-labelledby="tab-luz" tabindex="0" hidden>
+            <span class="orb o-aurora" aria-hidden="true"><svg viewBox="0 0 100 100"><g class="anim-ribbon" fill="none" stroke-linecap="round"><path d="M6 64 C 30 40, 60 80, 94 50" stroke="#5fe0e8" stroke-width="7" opacity=".85"/><path d="M6 74 C 34 56, 62 88, 94 62" stroke="#8be04a" stroke-width="4" opacity=".75"/></g><circle cx="70" cy="30" r="3" fill="#fff"/></svg></span>
+            <div><h3>Luz y auroras</h3>
+              <p>Cintas de luz que atravesaban fondos azul marino, destellos de lente, partículas flotando. Era la energía invisible de lo digital hecha visible, siempre en tonos verdes y turquesa.</p>
+              <p class="seen"><b>Dónde la veías:</b> fondos de pantalla por defecto, intros de televisión, pantallas de carga y cajas de consolas.</p></div>
+          </div>
+          <div class="ing-panel" role="tabpanel" id="p-peces" aria-labelledby="tab-peces" tabindex="0" hidden>
+            <span class="orb o-fish" aria-hidden="true"><svg viewBox="0 0 100 100"><g class="anim-swim"><path d="M30 56 C 38 44, 58 42, 66 54 C 58 66, 38 66, 30 56Z" fill="#ff8a1f"/><path d="M66 54 L 80 44 L 78 64Z" fill="#ff6a00"/><path d="M42 50 L 46 58 M50 48 L 54 60" stroke="#fff" stroke-width="3"/><circle cx="36" cy="54" r="2" fill="#0e2f4f"/></g></svg></span>
+            <div><h3>Peces y vida</h3>
+              <p>Peces tropicales, delfines, medusas luminosas. Vida en movimiento dentro de un mundo impecable. El acuario era el salvapantallas soñado: algo que mirar mientras el ordenador «pensaba».</p>
+              <p class="seen"><b>Dónde los veías:</b> salvapantallas, fondos animados, demos de televisores de alta definición y temas de móviles.</p></div>
+          </div>
+        </div>
+        <div class="win-status"><span id="ingCount">1 de 6 elementos</span><span>Vista: iconos muy grandes</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CRONOLOGÍA ================= -->
+<section class="tl-sec" id="cronologia" data-wp="blue">
+  <div class="wrap">
+    <div class="aero-win tl-win" data-win>
+      <div class="win-bar">
+        <span class="ico navy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span>
+        <span class="title">Historial: auge y caída del brillo</span>
+        <span class="caps" aria-hidden="true"><i><svg viewBox="0 0 10 10"><path d="M1 8h8" stroke="#123" stroke-width="2"/></svg></i><i><svg viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="#123" stroke-width="1.6"/></svg></i><i><svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6" stroke="#fff" stroke-width="2"/></svg></i></span>
+      </div>
+      <div class="win-body">
+        <div class="tl-head">
+          <h2 class="h2" data-split>Auge y <b>caída del brillo</b></h2>
+          <p class="lead" data-in>Cómo llegó, cuándo brilló más y por qué un día todo se volvió plano. Sigue bajando y la línea de agua avanza.</p>
+        </div>
+        <div class="tl-viewport">
+          <ol class="tl-track" id="tlTrack" style="list-style:none;margin:0">
+            <li class="tl-card"><div class="t-year">2001–2004</div><h3>Los primeros reflejos</h3><p>Las interfaces de escritorio empiezan a parecer gotas de gel azul. En la web llegan los botones con reflejo, los logotipos que se reflejan en el suelo y las etiquetas de «beta». Es la Web 2.0.</p></li>
+            <li class="tl-card"><div class="t-year">2006–2007</div><h3>El cristal llega al escritorio</h3><p>Windows Vista estrena Aero: bordes de ventana translúcidos, desenfoque detrás del cristal y animaciones al minimizar. La interfaz entera parece de vidrio.</p></li>
+            <li class="tl-card"><div class="t-year">2007–2009</div><h3>El brillo cabe en el bolsillo</h3><p>Móviles táctiles con iconos brillantes, reproductores MP3 con temas acuáticos, consolas en blanco y azul cielo. En 2009, Windows 7 lleva el estilo a su madurez.</p></li>
+            <li class="tl-card"><div class="t-year">2010–2011</div><h3>El punto álgido</h3><p>Anuncios con hierba, burbujas y mariposas; tecnología «verde»; un optimismo casi ingenuo sobre internet. El estilo está en todas partes, y empieza a cansar.</p></li>
+            <li class="tl-card flat"><div class="t-year">2012–2013</div><h3>Llega lo plano</h3><p>Windows 8 apuesta por bloques de color sin sombras y, un año después, iOS 7 elimina los reflejos. El diseño plano gana: más rápido y fácil de adaptar. El cristal desaparece casi de golpe.</p></li>
+            <li class="tl-card"><div class="t-year">2017</div><h3>Por fin, un nombre</h3><p>Sofi Lee acuña «Frutiger Aero» mientras documenta estéticas de consumo olvidadas. Lo que antes era solo «cómo eran las cosas» pasa a ser un estilo con nombre propio.</p></li>
+            <li class="tl-card"><div class="t-year">Años 2020</div><h3>La nostalgia</h3><p>Una generación que creció con esos fondos lo redescubre en vídeos y comunidades en línea. El cristal vuelve incluso a las interfaces actuales, ahora con otro nombre.</p></li>
+          </ol>
+        </div>
+        <div class="tl-tube" aria-hidden="true"><span class="tl-fill" id="tlFill"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POR QUÉ ================= -->
+<section class="why" id="por-que" data-wp="aurora">
+  <div class="wrap">
+    <p class="manifesto" id="manifesto">Era tecnología que no prometía ensuciar el mundo, <b>sino parecerse a él.</b></p>
+    <div class="reasons">
+      <div class="reason" data-in>
+        <span class="ico orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="12" r="5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M4 20l3-3M17 7l3-3" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <h3>Optimismo</h3><p>Antes de las redes sociales tal y como las conocemos, el futuro digital parecía limpio, conectado y amable. El diseño lo reflejaba sin ironía.</p>
+      </div>
+      <div class="reason" data-in>
+        <span class="ico green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19l8-8" stroke="#2f8a1a" stroke-width="2"/></svg></span>
+        <h3>Naturaleza y máquina</h3><p>El agua, el cielo y la hierba no eran decorado: decían que la tecnología podía ser sostenible, sana y humana.</p>
+      </div>
+      <div class="reason" data-in>
+        <span class="ico pink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9 11V5a2 2 0 0 1 4 0v5l5 1a2 2 0 0 1 2 2l-1 6a2 2 0 0 1-2 2h-6l-5-5 2-2 2 2z"/></svg></span>
+        <h3>Ganas de tocar</h3><p>Cada botón tenía volumen, peso y luz propia. Las interfaces se sentían como objetos físicos, y eso las hacía fáciles de entender.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LABORATORIO ================= -->
+<section class="desk" id="laboratorio" data-wp="dawn">
+  <div class="wrap">
+    <div class="aero-win" data-win>
+      <div class="win-bar">
+        <span class="ico violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9 3h6v2h-1v5l5 9a2 2 0 0 1-2 3H7a2 2 0 0 1-2-3l5-9V5H9z"/></svg></span>
+        <span class="title">Laboratorio: Aero o plano</span>
+        <span class="caps" aria-hidden="true"><i><svg viewBox="0 0 10 10"><path d="M1 8h8" stroke="#123" stroke-width="2"/></svg></i><i><svg viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="#123" stroke-width="1.6"/></svg></i><i><svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6" stroke="#fff" stroke-width="2"/></svg></i></span>
+      </div>
+      <div class="win-body">
+        <div class="lab-grid">
+          <div>
+            <h2 class="h2" data-split>Aero <b>o plano</b></h2>
+            <p class="lead" data-in>La misma interfaz, con cuatro años de diferencia. Cambia de época y mira cómo se van apagando los brillos uno a uno.</p>
+            <button class="switch" id="eraSwitch" aria-pressed="false" data-in>
+              <span class="track"><span class="yr y1">2009</span><span class="yr y2">2013</span><span class="knob"><span id="knob">2009</span></span></span>
+              <span id="switchLabel">Ver en 2013</span>
+            </button>
+            <div class="lab-caption" aria-live="polite" data-in><p id="labText">En 2009, cada elemento imita un objeto real: los iconos tienen volumen y reflejo, la barra de progreso parece un tubo de cristal y el botón principal brilla como un caramelo.</p></div>
+          </div>
+          <div class="mock" id="mock">
+            <div class="mock-top" data-i style="--i:0"><span>Música</span><span class="caps" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <div class="mock-body">
+              <div class="mock-search" data-i style="--i:1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5" stroke-linecap="round"/></svg>Buscar en tu biblioteca</div>
+              <div class="apps" aria-hidden="true">
+                <div class="app"><span class="app-ico a1" data-i style="--i:2"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>Música</div>
+                <div class="app"><span class="app-ico a2" data-i style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>Red</div>
+                <div class="app"><span class="app-ico a3" data-i style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m3 8 9 6 9-6"/></svg></span>Correo</div>
+                <div class="app"><span class="app-ico a4" data-i style="--i:5"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="4"/><path d="M8 6l2-3h4l2 3"/></svg></span>Fotos</div>
+              </div>
+              <div class="player" aria-hidden="true">
+                <span class="play" data-i style="--i:6"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></span>
+                <span class="progress" data-i style="--i:7"><i></i></span>
+              </div>
+              <div class="mock-actions" aria-hidden="true">
+                <span class="gloss-btn gloss-btn--blue" data-i style="--i:8">Sincronizar</span>
+                <span class="gloss-btn gloss-btn--silver alt" data-i style="--i:9">Cancelar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= AQUARIUM ================= -->
+<footer class="aquarium" id="acuario">
+  <svg class="wave" viewBox="0 0 2880 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H2880 V30 C 2760 60, 2640 0, 2520 30 S 2280 60, 2160 30 S 1920 0, 1800 30 S 1560 60, 1440 30 S 1200 0, 1080 30 S 840 60, 720 30 S 480 0, 360 30 S 120 60, 0 30Z" fill="#e9fbff" fill-opacity=".9"/></svg>
+  <svg class="wave w2" viewBox="0 0 2880 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H2880 V36 C 2760 6, 2640 60, 2520 36 S 2280 6, 2160 36 S 1920 60, 1800 36 S 1560 6, 1440 36 S 1200 60, 1080 36 S 840 6, 720 36 S 480 60, 360 36 S 120 6, 0 36Z" fill="#e9fbff"/></svg>
+  <div class="rays" aria-hidden="true"></div>
+  <div class="caustic" aria-hidden="true"></div>
+  <div class="fish" style="top:16%;--t:26s;--d:-4s" aria-hidden="true">
+    <svg viewBox="0 0 120 60"><defs><linearGradient id="fg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".5" stop-color="#ff8a1f"/><stop offset="1" stop-color="#e05a00"/></linearGradient></defs>
+      <path d="M100 30 L118 14 L116 46Z" fill="#ff6a00"/><path d="M14 30 C 30 6, 80 4, 100 30 C 80 56, 30 54, 14 30Z" fill="url(#fg1)"/>
+      <path d="M44 12 C 48 22, 48 38, 44 48 M64 12 C 68 22, 68 38, 64 48" stroke="#fff" stroke-width="5" fill="none"/>
+      <ellipse cx="50" cy="20" rx="26" ry="6" fill="#fff" opacity=".45"/><circle cx="26" cy="27" r="3.5" fill="#0e2f4f"/><circle cx="27" cy="26" r="1" fill="#fff"/></svg>
+  </div>
+  <div class="fish" style="top:80%;--t:34s;--d:-18s;width:clamp(50px,6vw,80px)" aria-hidden="true">
+    <svg viewBox="0 0 120 60"><defs><linearGradient id="fg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff3ff"/><stop offset=".5" stop-color="#2E9BE8"/><stop offset="1" stop-color="#0A4A8C"/></linearGradient></defs>
+      <path d="M100 30 L118 16 L116 44Z" fill="#ffe14a"/><path d="M14 30 C 30 8, 80 6, 100 30 C 80 54, 30 52, 14 30Z" fill="url(#fg2)"/>
+      <ellipse cx="50" cy="20" rx="26" ry="6" fill="#fff" opacity=".45"/><circle cx="26" cy="27" r="3.5" fill="#0e2f4f"/></svg>
+  </div>
+  <div class="fish" style="top:70%;--t:20s;--d:-12s;width:clamp(40px,5vw,64px)" aria-hidden="true">
+    <svg viewBox="0 0 120 60"><path d="M100 30 L118 14 L116 46Z" fill="#ff4f8b"/><path d="M14 30 C 30 6, 80 4, 100 30 C 80 56, 30 54, 14 30Z" fill="#ffb3cf"/><ellipse cx="50" cy="20" rx="26" ry="6" fill="#fff" opacity=".5"/><circle cx="26" cy="27" r="3.5" fill="#0e2f4f"/></svg>
+  </div>
+  <div id="aqBubbles" aria-hidden="true"></div>
+  <svg class="seabed" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="#3fae4a"><path class="weed" d="M120 90 C 110 60, 140 40, 125 0 C 150 40, 130 60, 140 90Z"/><path class="weed" d="M300 90 C 290 50, 320 30, 310 10 C 335 40, 315 60, 320 90Z" fill="#6cc72a"/><path class="weed" d="M980 90 C 970 60, 1000 40, 985 4 C 1010 40, 990 60, 1000 90Z"/><path class="weed" d="M1240 90 C 1230 56, 1260 34, 1250 12 C 1275 40, 1255 62, 1262 90Z" fill="#6cc72a"/></g>
+    <path d="M0 70 C 240 50, 480 80, 720 66 S 1200 50, 1440 70 V90 H0Z" fill="#f3e2b0" opacity=".8"/>
+  </svg>
+  <div class="wrap aq-content">
+    <h2 data-split>El futuro <b>que no llegó a pasar</b></h2>
+    <p data-in>El Frutiger Aero no desapareció porque fuera feo, sino porque el mundo cambió de pantalla. Hoy sobrevive en la memoria de quien encendía el ordenador y veía, por un momento, un cielo perfecto.</p>
+    <a class="gloss-btn gloss-btn--blue" href="#top" data-in>Volver a la superficie</a>
+  </div>
+  <p class="aq-foot">Un homenaje a la estética de 2004–2013. Hecho con HTML, CSS y nostalgia.</p>
+</footer>
+
+<!-- ================= TASKBAR ================= -->
+<div class="start-menu" id="startMenu" role="dialog" aria-label="Menú Inicio">
+  <div class="sm-left">
+    <ul class="sm-list" id="smList">
+      <li><a href="#top"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg></span><span>Inicio<small>El fondo de pantalla</small></span></a></li>
+      <li><a href="#que-era"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="6.5" r="2"/><path d="M10 10h3v8h2v2H9v-2h2v-6h-1z"/></svg></span><span>Qué era<small>Propiedades y origen del nombre</small></span></a></li>
+      <li><a href="#ingredientes"><span class="ico teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg></span><span>Ingredientes<small>Agua, cielo, hierba, cristal</small></span></a></li>
+      <li><a href="#cronologia"><span class="ico navy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span><span>Cronología<small>De 2001 a hoy</small></span></a></li>
+      <li><a href="#por-que"><span class="ico green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/></svg></span><span>Por qué emociona<small>Optimismo y naturaleza</small></span></a></li>
+      <li><a href="#laboratorio"><span class="ico violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9 3h6v2h-1v5l5 9a2 2 0 0 1-2 3H7a2 2 0 0 1-2-3l5-9V5H9z"/></svg></span><span>Aero o plano<small>El laboratorio</small></span></a></li>
+      <li><a href="#acuario"><span class="ico orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 12c3-5 10-6 14 0-4 6-11 5-14 0z"/><path d="M17 12l4-4v8z"/></svg></span><span>Acuario<small>El final del recorrido</small></span></a></li>
+    </ul>
+    <p class="sm-empty" id="smEmpty" hidden>No hay ninguna sección con ese nombre.</p>
+    <label class="sm-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5" stroke-linecap="round"/></svg><span class="sr">Buscar sección</span><input id="smInput" type="search" placeholder="Buscar secciones" autocomplete="off"></label>
+  </div>
+  <div class="sm-right">
+    <div class="sm-pic" aria-hidden="true"></div>
+    <dl>
+      <dt>Año de más brillo</dt><dd>2009</dd>
+      <dt>Nombre acuñado</dt><dd>2017</dd>
+      <dt>Colores</dt><dd>Azul, verde y blanco</dd>
+    </dl>
+    <a class="gloss-btn gloss-btn--silver sm-power" href="#acuario" style="min-height:40px;padding:.4em 1.1em">Apagar</a>
+  </div>
+</div>
+
+<div class="balloon" id="balloon" role="status">
+  <button class="x" id="balloonX" aria-label="Cerrar aviso"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M1 1l8 8M9 1L1 9" stroke="#35577A" stroke-width="1.6"/></svg></button>
+  <h4><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="6.5" r="2"/><path d="M10 10h3v8h2v2H9v-2h2v-6h-1z"/></svg></span><span id="balloonTitle">Bienvenido a 2009</span></h4>
+  <p id="balloonText">Explota las burbujas del fondo, abre el menú Inicio con la esfera de la esquina o simplemente baja.</p>
+  <button class="dlg-btn" id="balloonAct" hidden>Pausar animaciones</button>
+</div>
+
+<nav class="taskbar" aria-label="Barra de tareas">
+  <button class="start-orb" id="startBtn" aria-label="Abrir menú Inicio" aria-expanded="false" aria-controls="startMenu">
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19l8-8" stroke="#2a8a1a" stroke-width="1.6"/></svg>
+  </button>
+  <div class="tasks" id="tasks">
+    <a class="task" href="#top" data-target="top"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg></span><span class="lbl">Inicio</span></a>
+    <a class="task" href="#que-era" data-target="que-era"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="6.5" r="2"/><path d="M10 10h3v8h2v2H9v-2h2v-6h-1z"/></svg></span><span class="lbl">Qué era</span></a>
+    <a class="task" href="#ingredientes" data-target="ingredientes"><span class="ico teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg></span><span class="lbl">Ingredientes</span></a>
+    <a class="task" href="#cronologia" data-target="cronologia"><span class="ico navy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span><span class="lbl">Cronología</span></a>
+    <a class="task" href="#por-que" data-target="por-que"><span class="ico green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/></svg></span><span class="lbl">Por qué</span></a>
+    <a class="task" href="#laboratorio" data-target="laboratorio"><span class="ico violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9 3h6v2h-1v5l5 9a2 2 0 0 1-2 3H7a2 2 0 0 1-2-3l5-9V5H9z"/></svg></span><span class="lbl">Aero o plano</span></a>
+    <a class="task" href="#acuario" data-target="acuario"><span class="ico orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 12c3-5 10-6 14 0-4 6-11 5-14 0z"/><path d="M17 12l4-4v8z"/></svg></span><span class="lbl">Acuario</span></a>
+  </div>
+  <div class="tray">
+    <button class="tray-btn" id="calmBtn" aria-pressed="false" aria-label="Pausar animaciones" title="Pausar animaciones">
+      <svg viewBox="0 0 24 24" fill="#fff"><path class="spk" d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/><circle cx="19" cy="4" r="1.6"/><circle cx="5" cy="19" r="1.2"/></svg>
+    </button>
+    <div class="clock" aria-label="Hora actual"><span id="clkT">--:--</span><span class="date" id="clkD"></span></div>
+    <a class="show-desktop" href="#top" aria-label="Mostrar escritorio" title="Mostrar escritorio"></a>
+  </div>
+</nav>
+
+<div class="trail" id="trail" aria-hidden="true"></div>
+
+<!-- VENDOR -->
+<script>
+(() => {
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const root = document.documentElement;
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const osReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasGsap = typeof window.gsap !== 'undefined';
+  const isCalm = () => root.classList.contains('calm');
+
+  /* ---------- Generated decor: bokeh, sparkles, grass, clock ticks ---------- */
+  const bokeh = $('#bokeh');
+  for (let i = 0; i < 16; i++) {
+    const b = document.createElement('i'); b.className = 'bokeh';
+    const s = 40 + Math.random() * 160;
+    Object.assign(b.style, { width: s + 'px', height: s + 'px', left: Math.random() * 100 + '%', top: Math.random() * 100 + '%' });
+    b.style.setProperty('--t', 14 + Math.random() * 16 + 's'); b.style.setProperty('--d', -Math.random() * 20 + 's');
+    b.style.setProperty('--x', (Math.random() * 120 - 60) + 'px'); b.style.setProperty('--y', (Math.random() * -120) + 'px');
+    b.style.opacity = .3 + Math.random() * .5;
+    bokeh.appendChild(b);
+  }
+  const sparkleSVG = '<svg viewBox="0 0 24 24"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" fill="#fff"/></svg>';
+  function sprinkle(container, n) {
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('i'); s.className = 'sparkle'; s.innerHTML = sparkleSVG;
+      Object.assign(s.style, { left: Math.random() * 96 + '%', top: Math.random() * 80 + '%' });
+      s.style.setProperty('--s', 10 + Math.random() * 18 + 'px'); s.style.setProperty('--t', 2 + Math.random() * 3 + 's'); s.style.setProperty('--d', -Math.random() * 4 + 's');
+      container.appendChild(s);
+    }
+  }
+  sprinkle(bokeh, 14);
+  const heroSpark = document.createElement('div'); heroSpark.setAttribute('aria-hidden', 'true');
+  Object.assign(heroSpark.style, { position: 'absolute', inset: '0', zIndex: '-1', pointerEvents: 'none' });
+  $('.hero').prepend(heroSpark); sprinkle(heroSpark, 12);
+
+  const grass = $('#grass'); let gHTML = '<defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4ff9a"/><stop offset="1" stop-color="#2f8a1a"/></linearGradient></defs>';
+  for (let x = -10; x < 1450; x += 9 + Math.random() * 8) {
+    const h = 40 + Math.random() * 70, lean = (Math.random() * 30 - 15), w = 5 + Math.random() * 5;
+    gHTML += `<path class="blade" style="--t:${2.4 + Math.random() * 2}s;--d:${-Math.random() * 3}s" d="M${x} 120 Q ${x + lean * .4} ${120 - h * .6}, ${x + lean} ${120 - h} Q ${x + w + lean * .3} ${120 - h * .5}, ${x + w} 120Z" fill="url(#gb)" opacity="${.75 + Math.random() * .25}"/>`;
+  }
+  grass.innerHTML = gHTML;
+
+  const ticks = $('#ticks');
+  if (ticks) {
+    let t = '';
+    for (let i = 0; i < 12; i++) { const a = i * 30 * Math.PI / 180, r1 = i % 3 ? 35 : 31, r2 = 38;
+      t += `<line x1="${50 + Math.sin(a) * r1}" y1="${50 - Math.cos(a) * r1}" x2="${50 + Math.sin(a) * r2}" y2="${50 - Math.cos(a) * r2}" stroke-width="${i % 3 ? 1.2 : 2.4}"/>`; }
+    ticks.innerHTML = t;
+  }
+
+  /* ---------- Clocks ---------- */
+  const clkT = $('#clkT'), clkD = $('#clkD');
+  function tick() {
+    const d = new Date();
+    clkT.textContent = d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+    clkD.textContent = d.toLocaleDateString('es-ES');
+    const s = d.getSeconds(), m = d.getMinutes() + s / 60, h = (d.getHours() % 12) + m / 60;
+    $('#hS').setAttribute('transform', `rotate(${s * 6} 50 50)`);
+    $('#hM').setAttribute('transform', `rotate(${m * 6} 50 50)`);
+    $('#hH').setAttribute('transform', `rotate(${h * 30} 50 50)`);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---------- Hero title: split into glossy letters ---------- */
+  $$('#heroTitle .row').forEach(row => {
+    row.setAttribute('aria-hidden', 'true');
+    row.innerHTML = [...row.textContent].map(c => `<span class="ch">${c}</span>`).join('');
+  });
+
+  /* ---------- Bubbles ---------- */
+  const field = $('#bubbles'), hero = $('.hero'), popN = $('#popN');
+  let pops = 0, bubblesOn = false;
+  function spawnBubble(initial = false) {
+    if (!bubblesOn) return;
+    const b = document.createElement('div'); b.className = 'bubble';
+    const size = 26 + Math.random() * 80, dur = 10 + Math.random() * 12;
+    b.style.width = b.style.height = size + 'px'; b.style.left = (Math.random() * 96) + '%';
+    b.style.setProperty('--dur', dur + 's'); b.style.setProperty('--delay', initial ? (-Math.random() * dur) + 's' : '0s');
+    b.style.setProperty('--sway', (Math.random() * 120 - 60) + 'px'); b.style.setProperty('--wob', (2 + Math.random() * 2) + 's');
+    b.innerHTML = '<div class="bubble-inner"></div>';
+    b.addEventListener('animationend', e => { if (e.animationName === 'rise') { b.remove(); spawnBubble(); } });
+    b.addEventListener('pointerdown', () => popBubble(b));
+    field.appendChild(b);
+  }
+  function popBubble(b) {
+    if (b.classList.contains('popped')) return;
+    const r = b.getBoundingClientRect(), hr = hero.getBoundingClientRect();
+    const m = getComputedStyle(b).transform; b.style.transform = m === 'none' ? '' : m; b.classList.add('popped');
+    const cx = r.left + r.width / 2 - hr.left, cy = r.top + r.height / 2 - hr.top;
+    for (let i = 0; i < 9; i++) {
+      const d = document.createElement('i'); d.className = 'droplet';
+      const a = (Math.PI * 2 * i) / 9 + Math.random() * .4, dist = r.width * .5 + 20 + Math.random() * 30;
+      d.style.left = cx + 'px'; d.style.top = cy + 'px';
+      d.style.setProperty('--dx', Math.cos(a) * dist + 'px'); d.style.setProperty('--dy', Math.sin(a) * dist + 'px');
+      hero.appendChild(d); d.addEventListener('animationend', () => d.remove());
+    }
+    pops++; popN.textContent = pops;
+    if (hasGsap) gsap.fromTo('.g-pops b', { scale: 1.4 }, { scale: 1, duration: .4, ease: 'back.out(3)' });
+    setTimeout(() => { b.remove(); spawnBubble(); }, 200);
+  }
+  function startBubbles() {
+    if (bubblesOn) return; bubblesOn = true;
+    const n = innerWidth < 600 ? 9 : 16; for (let i = 0; i < n; i++) spawnBubble(true);
+  }
+
+  /* ---------- Aquarium bubbles ---------- */
+  const aq = $('#aqBubbles');
+  for (let i = 0; i < 16; i++) {
+    const b = document.createElement('i'); b.className = 'aq-bubble'; const s = 6 + Math.random() * 18;
+    b.style.width = b.style.height = s + 'px'; b.style.left = Math.random() * 100 + '%';
+    b.style.setProperty('--t', (6 + Math.random() * 8) + 's'); b.style.setProperty('--d', (-Math.random() * 10) + 's');
+    aq.appendChild(b);
+  }
+
+  /* ---------- Butterflies (CSS offset-path flight) ---------- */
+  const flights = [];
+  function flyButterfly(el, delay) {
+    const W = hero.clientWidth, H = hero.clientHeight;
+    const y0 = H * (.25 + Math.random() * .4);
+    const path = `path("M -80 ${y0} C ${W * .25} ${y0 - 160}, ${W * .4} ${y0 + 140}, ${W * .6} ${y0 - 40} S ${W * .9} ${y0 - 220}, ${W + 80} ${y0 - 120}")`;
+    el.style.offsetPath = path;
+    const a = el.animate([{ offsetDistance: '0%' }, { offsetDistance: '100%' }], { duration: 14000 + Math.random() * 6000, delay, easing: 'ease-in-out', iterations: Infinity });
+    if (isCalm()) a.pause(); flights.push(a);
+  }
+
+  /* ---------- Pointer parallax + orb tilt ---------- */
+  if (finePointer) {
+    let raf = 0, tx = 0, ty = 0;
+    hero.addEventListener('pointermove', e => {
+      tx = (e.clientX / innerWidth - .5) * 2; ty = (e.clientY / innerHeight - .5) * 2;
+      if (!raf) raf = requestAnimationFrame(() => { hero.style.setProperty('--mx', tx.toFixed(3)); hero.style.setProperty('--my', ty.toFixed(3)); raf = 0; });
+    });
+    const orb = $('#bigOrb');
+    orb.parentElement.addEventListener('pointermove', e => {
+      const r = orb.getBoundingClientRect();
+      orb.style.setProperty('--rx', (((e.clientX - r.left) / r.width) - .5) * 2);
+      orb.style.setProperty('--ry', (((e.clientY - r.top) / r.height) - .5) * 2);
+    });
+    orb.parentElement.addEventListener('pointerleave', () => { orb.style.setProperty('--rx', 0); orb.style.setProperty('--ry', 0); });
+  }
+
+  /* ---------- Cursor bubble trail ---------- */
+  if (finePointer) {
+    const trail = $('#trail'), pool = [];
+    for (let i = 0; i < 24; i++) { const d = document.createElement('i'); trail.appendChild(d); pool.push(d); }
+    let idx = 0, last = 0;
+    addEventListener('pointermove', e => {
+      if (isCalm()) return;
+      const now = performance.now(); if (now - last < 45) return; last = now;
+      const d = pool[idx++ % pool.length];
+      d.classList.remove('go'); void d.offsetWidth;
+      d.style.setProperty('--x', e.clientX - 6 + 'px'); d.style.setProperty('--y', e.clientY - 6 + 'px');
+      d.style.setProperty('--dx', (Math.random() * 30 - 15) + 'px'); d.style.setProperty('--s', 6 + Math.random() * 10 + 'px');
+      d.classList.add('go');
+    }, { passive: true });
+  }
+
+  /* ---------- Taskbar hot-track glow ---------- */
+  $$('.task').forEach(t => t.addEventListener('pointermove', e => {
+    const r = t.getBoundingClientRect(); t.style.setProperty('--hx', ((e.clientX - r.left) / r.width * 100) + '%');
+  }));
+
+  /* ---------- Smooth scrolling (Lenis) + anchor links ---------- */
+  let lenis = null;
+  if (typeof window.Lenis !== 'undefined') {
+    lenis = new Lenis({ lerp: .09, smoothWheel: true });
+    if (hasGsap) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+    else { const loop = t => { lenis.raf(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+  }
+  function goTo(hash) {
+    const el = document.querySelector(hash); if (!el) return;
+    if (lenis) lenis.scrollTo(el, { duration: 1.6, easing: t => 1 - Math.pow(1 - t, 4) }); else el.scrollIntoView({ behavior: 'smooth' });
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const h = a.getAttribute('href'); if (h.length < 2) return;
+    e.preventDefault(); closeStart(); goTo(h);
+  });
+
+  /* ---------- Start menu ---------- */
+  const startBtn = $('#startBtn'), startMenu = $('#startMenu'), smInput = $('#smInput');
+  function openStart() { startMenu.classList.add('open'); startBtn.setAttribute('aria-expanded', 'true'); setTimeout(() => smInput.focus({ preventScroll: true }), 50); }
+  function closeStart() { if (!startMenu.classList.contains('open')) return; startMenu.classList.remove('open'); startBtn.setAttribute('aria-expanded', 'false'); }
+  startBtn.addEventListener('click', e => { e.stopPropagation(); startMenu.classList.contains('open') ? closeStart() : openStart(); });
+  document.addEventListener('click', e => { if (!startMenu.contains(e.target) && e.target !== startBtn) closeStart(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && startMenu.classList.contains('open')) { closeStart(); startBtn.focus(); } });
+  smInput.addEventListener('input', () => {
+    const q = smInput.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    let shown = 0;
+    $$('#smList li').forEach(li => { const ok = li.textContent.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(q); li.hidden = !ok; if (ok) shown++; });
+    $('#smEmpty').hidden = shown > 0;
+  });
+  smInput.addEventListener('keydown', e => { if (e.key === 'Enter') { const first = $$('#smList li').find(li => !li.hidden); if (first) first.querySelector('a').click(); } });
+
+  /* ---------- Calm toggle + balloon ---------- */
+  const calmBtn = $('#calmBtn');
+  function setCalm(on) {
+    root.classList.toggle('calm', on);
+    calmBtn.setAttribute('aria-pressed', on); calmBtn.setAttribute('aria-label', on ? 'Reanudar animaciones' : 'Pausar animaciones'); calmBtn.title = calmBtn.getAttribute('aria-label');
+    try { localStorage.setItem('fa-calm', on ? '1' : '0'); } catch (e) {}
+    if (!on) startBubbles();
+    flights.forEach(a => on ? a.pause() : a.play());
+  }
+  setCalm(isCalm());
+  calmBtn.addEventListener('click', () => setCalm(!isCalm()));
+  const balloon = $('#balloon');
+  function showBalloon() {
+    let seen = false; try { seen = sessionStorage.getItem('fa-balloon') === '1'; } catch (e) {}
+    if (seen) return;
+    if (osReduce && !isCalm()) {
+      $('#balloonTitle').textContent = 'Animaciones activadas';
+      $('#balloonText').textContent = 'Tu sistema pide reducir el movimiento. Esta web es una experiencia animada, pero puedes pausarlo todo cuando quieras desde el destello de la bandeja.';
+      $('#balloonAct').hidden = false;
+    }
+    balloon.classList.add('open');
+    try { sessionStorage.setItem('fa-balloon', '1'); } catch (e) {}
+    if (!osReduce) setTimeout(() => balloon.classList.remove('open'), 8000);
+  }
+  $('#balloonX').addEventListener('click', () => balloon.classList.remove('open'));
+  $('#balloonAct').addEventListener('click', () => { setCalm(true); balloon.classList.remove('open'); });
+
+  /* ---------- Dialog tabs (Qué era) ---------- */
+  function wireTabs(tabs, onSelect) {
+    function select(tab, focus) {
+      tabs.forEach(t => {
+        const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+      onSelect && onSelect(tab, tabs.indexOf(tab));
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', e => {
+        let j = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % tabs.length;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + tabs.length) % tabs.length;
+        if (e.key === 'Home') j = 0; if (e.key === 'End') j = tabs.length - 1;
+        if (j !== null) { e.preventDefault(); select(tabs[j], true); }
+      });
+    });
+    return select;
+  }
+  wireTabs($$('.tabs .tab'), tab => {
+    const p = document.getElementById(tab.getAttribute('aria-controls'));
+    if (hasGsap && !isCalm()) gsap.fromTo(p.children, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .35, stagger: .06, ease: 'power2.out' });
+  });
+
+  /* ---------- Gallery (Ingredientes) ---------- */
+  const ingTabs = $$('.orb-tab');
+  let ingIdx = 0;
+  const selectIng = wireTabs(ingTabs, (tab, i) => {
+    ingIdx = i;
+    $('#crumb').textContent = tab.querySelector('.lbl').textContent;
+    $('#ingCount').textContent = `${i + 1} de ${ingTabs.length} elementos`;
+    const p = document.getElementById(tab.getAttribute('aria-controls'));
+    if (hasGsap && !isCalm()) {
+      gsap.fromTo(p.querySelector('.orb'), { scale: .5, rotation: -40, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: .7, ease: 'back.out(1.7)' });
+      gsap.fromTo(p.querySelectorAll('h3, p'), { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: .45, stagger: .07, ease: 'power3.out' });
+    }
+  });
+  $('#ingPrev').addEventListener('click', () => selectIng(ingTabs[(ingIdx - 1 + ingTabs.length) % ingTabs.length]));
+  $('#ingNext').addEventListener('click', () => selectIng(ingTabs[(ingIdx + 1) % ingTabs.length]));
+  const showBtn = $('#slideshow'); let showTimer = null;
+  showBtn.addEventListener('click', () => {
+    const on = showBtn.getAttribute('aria-pressed') !== 'true';
+    showBtn.setAttribute('aria-pressed', on); showBtn.querySelector('span').textContent = on ? 'Detener presentación' : 'Reproducir presentación';
+    clearInterval(showTimer);
+    if (on) showTimer = setInterval(() => selectIng(ingTabs[(ingIdx + 1) % ingTabs.length]), 3200);
+  });
+
+  /* ---------- Lab ---------- */
+  const sw = $('#eraSwitch'), mock = $('#mock'), labText = $('#labText');
+  const copy = {
+    aero: 'En 2009, cada elemento imita un objeto real: los iconos tienen volumen y reflejo, la barra de progreso parece un tubo de cristal y el botón principal brilla como un caramelo.',
+    flat: 'En 2013 desaparecen el reflejo, las sombras y el volumen. Queda color plano y forma pura: más fácil de leer en pantallas pequeñas y más rápido de dibujar, pero sin aquella sensación de poder tocar las cosas.'
+  };
+  sw.addEventListener('click', () => {
+    const flat = sw.getAttribute('aria-pressed') !== 'true';
+    sw.setAttribute('aria-pressed', flat); mock.classList.toggle('flat', flat);
+    $('#knob').textContent = flat ? '2013' : '2009'; $('#switchLabel').textContent = flat ? 'Volver a 2009' : 'Ver en 2013';
+    labText.classList.add('swap-out');
+    setTimeout(() => { labText.textContent = flat ? copy.flat : copy.aero; labText.classList.remove('swap-out'); }, 200);
+    if (hasGsap) gsap.timeline()
+      .to('.switch .knob', { x: flat ? 70 : 0, scaleX: 1.18, scaleY: .88, duration: .35, ease: 'power2.inOut' })
+      .to('.switch .knob', { scaleX: 1, scaleY: 1, duration: .6, ease: 'elastic.out(1,.45)' });
+  });
+
+  /* ---------- Section tracking: wallpaper + taskbar ---------- */
+  const sections = $$('[data-wp]').filter(s => s.id);
+  const layers = $$('.wp-layer');
+  const tasks = $$('.task');
+  function activate(sec) {
+    const k = sec.dataset.wp;
+    if (k) layers.forEach(l => l.classList.toggle('on', l.dataset.wp === k));
+    tasks.forEach(t => t.setAttribute('aria-current', t.dataset.target === sec.id ? 'true' : 'false'));
+  }
+  const footer = $('#acuario');
+
+  if (!hasGsap) {
+    // graceful fallback: no GSAP, still track sections
+    $('#boot') && $('#boot').remove(); startBubbles(); flyButterfly($('#bf1'), 0); flyButterfly($('#bf2'), 4000); showBalloon();
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) activate(en.target); }), { rootMargin: '-45% 0px -50% 0px' });
+    [...sections, footer].forEach(s => io.observe(s));
+    return;
+  }
+
+  /* =====================================================================
+     GSAP
+  ===================================================================== */
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+
+  /* --- boot + intro timeline --- */
+  const boot = $('#boot');
+  $$('.swooshes .draw').forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+
+  const intro = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  intro
+    .to('.boot-orb', { scale: 7, opacity: 0, duration: .9, ease: 'power2.in' })
+    .to('.boot-name, .boot-bar, .boot-hint', { opacity: 0, y: 20, duration: .4, stagger: .05 }, 0)
+    .to(boot, { opacity: 0, duration: .6 }, .45)
+    .set(boot, { display: 'none' })
+    .from('.hero', { filter: 'brightness(1.8) saturate(.4)', duration: 1.4, ease: 'power2.out', clearProps: 'filter' }, .5)
+    .from('.sun', { scale: .3, opacity: 0, duration: 1.6 }, .55)
+    .from('.cloud-layer', { opacity: 0, x: i => (i % 2 ? 200 : -200), duration: 1.8, stagger: .12 }, .6)
+    .from('.hill-back', { yPercent: 70, duration: 1.3 }, .7)
+    .from('.hill-front', { yPercent: 80, duration: 1.3 }, .82)
+    .from('.grass-fg', { yPercent: 100, duration: 1.1 }, .95)
+    .to('.swooshes .draw', { strokeDashoffset: 0, duration: 2, stagger: .18, ease: 'power2.inOut' }, .9)
+    .from('.hero-window', { scale: .86, opacity: 0, y: 40, rotationX: 10, transformPerspective: 1200, duration: .9 }, 1.1)
+    .from('#heroTitle .ch', { yPercent: 110, rotationX: -80, opacity: 0, transformOrigin: '50% 100%', duration: .9, stagger: .04, ease: 'back.out(1.8)' }, 1.4)
+    .from('.hero-lede, .hero-actions', { y: 22, opacity: 0, duration: .7, stagger: .12 }, 1.9)
+    .from('.dew', { scale: 0, duration: .5, stagger: .1, ease: 'back.out(3)' }, 2)
+    .from('.sticker', { scale: 0, rotation: -160, duration: .9, ease: 'back.out(2)' }, 2.1)
+    .from('.gadget', { x: 90, opacity: 0, duration: .8, stagger: .14 }, 1.7)
+    .from('.taskbar', { yPercent: 110, duration: .7 }, 1.8)
+    .from('.flare', { opacity: 0, scale: .3, duration: 1, stagger: .1 }, 1.6)
+    .add(() => { startBubbles(); flyButterfly($('#bf1'), 0); flyButterfly($('#bf2'), 4500); }, 1.6)
+    .add(() => setTimeout(showBalloon, 900), 2.6)
+    // title shine sweeping through the letters, once
+    .fromTo('#heroTitle .ch', { filter: 'drop-shadow(0 1px 0 #fff) drop-shadow(0 8px 10px rgba(10,74,140,.25)) brightness(1)' },
+      { filter: 'drop-shadow(0 1px 0 #fff) drop-shadow(0 8px 10px rgba(10,74,140,.25)) brightness(1.6)', duration: .25, stagger: { each: .05, yoyo: true, repeat: 1 } }, 2.6);
+
+  const bootStart = performance.now();
+  let bootDone = false;
+  function finishBoot() { if (bootDone) return; bootDone = true; intro.play(); }
+  boot.addEventListener('click', finishBoot);
+  addEventListener('keydown', e => { if (!bootDone) finishBoot(); }, { once: true });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    setTimeout(finishBoot, Math.max(0, 1900 - (performance.now() - bootStart)));
+  });
+
+  /* --- hero scroll parallax --- */
+  const heroTL = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6 } });
+  heroTL
+    .to('.hero-window', { yPercent: -18, scale: .94, opacity: .2, ease: 'none' }, 0)
+    .to('.gadgets', { yPercent: -40, opacity: 0, ease: 'none' }, 0)
+    .to('.cloud-layer.l1', { yPercent: 60, ease: 'none' }, 0)
+    .to('.cloud-layer.l2', { yPercent: 120, ease: 'none' }, 0)
+    .to('.cloud-layer.l3', { yPercent: 200, ease: 'none' }, 0)
+    .to('.sun', { yPercent: 30, scale: 1.2, ease: 'none' }, 0)
+    .to('.hill-back', { yPercent: 10, ease: 'none' }, 0)
+    .to('.hill-front', { yPercent: 20, ease: 'none' }, 0)
+    .to('.grass-fg', { yPercent: 40, ease: 'none' }, 0);
+
+  /* --- windows open like Aero (scale + fade + slight tilt) --- */
+  $$('[data-win]').forEach(win => {
+    gsap.from(win, { opacity: 0, scale: .88, y: 80, rotationX: 12, transformPerspective: 1400, duration: 1, ease: 'power3.out',
+      scrollTrigger: { trigger: win, start: 'top 88%', once: true } });
+  });
+
+  /* --- headings split into masked words --- */
+  $$('[data-split]').forEach(h => {
+    const split = SplitText.create(h, { type: 'words', mask: 'words' });
+    gsap.from(split.words, { yPercent: 110, duration: .9, ease: 'power4.out', stagger: .07,
+      scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
+  });
+
+  /* --- content stagger --- */
+  $$('[data-in]').forEach(el => {
+    gsap.from(el, { y: 26, opacity: 0, duration: .8, ease: 'power3.out', delay: .15,
+      scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+  });
+
+  /* --- big orb + gallery orbs pop in --- */
+  gsap.from('#bigOrb', { scale: .4, opacity: 0, rotation: -30, duration: 1.2, ease: 'back.out(1.6)', scrollTrigger: { trigger: '#bigOrb', start: 'top 85%', once: true } });
+  gsap.from('.orb-tab', { y: 60, scale: .6, opacity: 0, duration: .9, ease: 'back.out(1.8)', stagger: .08, scrollTrigger: { trigger: '.orb-tabs', start: 'top 88%', once: true } });
+
+  /* --- manifesto words light up with scroll --- */
+  const man = SplitText.create('#manifesto', { type: 'words' });
+  gsap.fromTo(man.words, { opacity: .12, filter: 'blur(4px)' }, { opacity: 1, filter: 'blur(0px)', stagger: .1, ease: 'none',
+    scrollTrigger: { trigger: '#manifesto', start: 'top 80%', end: 'bottom 40%', scrub: true } });
+  gsap.from('.reason', { y: 70, opacity: 0, rotationX: 20, transformPerspective: 900, duration: 1, stagger: .15, ease: 'power3.out',
+    scrollTrigger: { trigger: '.reasons', start: 'top 85%', once: true } });
+
+  /* --- timeline: pinned horizontal scroll on wide screens --- */
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 901px)', () => {
+    const track = $('#tlTrack'), vp = $('.tl-viewport');
+    const dist = () => Math.max(0, track.scrollWidth - vp.clientWidth);
+    const tween = gsap.to(track, { x: () => -dist(), ease: 'none',
+      scrollTrigger: { trigger: '#cronologia', start: 'top top', end: () => '+=' + (dist() + innerHeight * .4), pin: true, scrub: .8, invalidateOnRefresh: true,
+        onUpdate: self => gsap.set('#tlFill', { scaleX: self.progress }) } });
+    $$('.tl-card').forEach(card => ScrollTrigger.create({ trigger: card, containerAnimation: tween, start: 'left 72%', end: 'right 20%', toggleClass: 'lit' }));
+  });
+  mm.add('(max-width: 900px)', () => {
+    $$('.tl-card').forEach(card => {
+      gsap.from(card, { x: -40, opacity: 0, duration: .7, ease: 'power3.out', scrollTrigger: { trigger: card, start: 'top 88%', once: true } });
+      ScrollTrigger.create({ trigger: card, start: 'top 60%', end: 'bottom 40%', toggleClass: 'lit' });
+    });
+  });
+
+  /* --- lab mock floats in, icons pop --- */
+  gsap.from('#mock', { x: 80, opacity: 0, rotationY: -18, transformPerspective: 1200, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '#mock', start: 'top 85%', once: true } });
+  gsap.from('.app-ico', { scale: 0, rotation: -30, duration: .7, stagger: .08, ease: 'back.out(2)', scrollTrigger: { trigger: '.apps', start: 'top 88%', once: true } });
+
+  /* --- aquarium: fish & content --- */
+  gsap.from('.aq-content .gloss-btn', { scale: .6, duration: .8, ease: 'elastic.out(1,.5)', scrollTrigger: { trigger: '.aq-content', start: 'top 80%', once: true } });
+
+  /* --- section tracking, created last so pin spacing is already measured --- */
+  const tracked = [...sections, footer];
+  tracked.forEach((sec, i) => ScrollTrigger.create({ trigger: sec, start: i ? 'top 55%' : 'top top',
+    onEnter: () => activate(sec), onLeaveBack: () => tracked[i - 1] && activate(tracked[i - 1]) }));
+  activate(tracked[0]);
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
